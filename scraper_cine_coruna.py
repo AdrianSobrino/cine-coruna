@@ -53,7 +53,6 @@ def extract_sessions_from_block(block_html: str, default_day: str) -> list[dict[
     clean_text = html_lib.unescape(re.sub(r"<[^>]+>", " ", block_html))
     clean_text = re.sub(r"\s+", " ", clean_text)
 
-    # Captura formatos tipo 18:30, 18.30 o 18h30
     candidates = re.findall(r"\b([012]?\d)[:.h]([0-5]\d)\b", block_html, flags=re.I)
     sessions: list[dict[str, Any]] = []
     seen_times: set[str] = set()
@@ -114,10 +113,82 @@ def http_get_json(url: str, timeout: int = 15) -> dict[str, Any] | None:
 
 
 def parse_cantones_html(html: str) -> list[dict[str, Any]]:
-    movies: list[dict[str, Any]] = []
+    movies_by_key: dict[str, dict[str, Any]] = {}
     today_iso = dt.date.today().isoformat()
-    seen: set[str] = set()
 
+    scripts = re.findall(
+        r'<script[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>',
+        html,
+        flags=re.I | re.S,
+    )
+
+    def _collect_ld(obj: Any) -> None:
+        if isinstance(obj, list):
+            for item in obj:
+                _collect_ld(item)
+            return
+        if not isinstance(obj, dict):
+            return
+
+        obj_type = str(obj.get("@type") or "").lower()
+        if obj_type in ("movie", "screeningevent", "event"):
+            name = obj.get("name")
+            if not name and isinstance(obj.get("workPresented"), dict):
+                name = obj["workPresented"].get("name")
+            if isinstance(name, str) and name.strip():
+                title = html_lib.unescape(re.sub(r"\s+", " ", name)).strip()
+                key = normalize_title(title)
+                if key:
+                    entry = movies_by_key.setdefault(
+                        key,
+                        {
+                            "title": title,
+                            "cinema": "cantones",
+                            "trailerUrl": f"https://www.youtube.com/results?search_query={urllib.parse.quote(title + ' trailer VOSE')}",
+                            "sessions": [],
+                        },
+                    )
+                    start_raw = str(obj.get("startDate") or "")
+                    m_dt = re.match(r"^(\d{4}-\d{2}-\d{2})[T ](\d{2}:\d{2})", start_raw)
+                    if m_dt:
+                        day_iso, time_hhmm = m_dt.group(1), m_dt.group(2)
+                        if is_valid_cinema_time(time_hhmm):
+                            desc = json.dumps(obj, ensure_ascii=False)
+                            session = {
+                                "day": day_iso,
+                                "time": time_hhmm,
+                                "lang": detect_lang(f"{title} {desc}"),
+                                "sala": "—",
+                            }
+                            if not any(
+                                s["day"] == session["day"]
+                                and s["time"] == session["time"]
+                                and s["lang"] == session["lang"]
+                                for s in entry["sessions"]
+                            ):
+                                entry["sessions"].append(session)
+
+        for v in obj.values():
+            _collect_ld(v)
+
+    for raw_json in scripts:
+        try:
+            parsed = json.loads(html_lib.unescape(raw_json).strip())
+            _collect_ld(parsed)
+        except Exception:
+            continue
+
+    result: list[dict[str, Any]] = []
+    for entry in movies_by_key.values():
+        entry["sessions"].sort(key=lambda s: (s["day"], s["time"]))
+        entry["sessions"] = entry["sessions"][:40]
+        result.append(entry)
+
+    if result:
+        return result
+
+    seen: set[str] = set()
+    fallback: list[dict[str, Any]] = []
     card_matches = list(
         re.finditer(
             r'<(?:article|div|li)[^>]*class="[^"]*(?:movie|pelicula|film|card|item)[^"]*"[^>]*>(.*?)</(?:article|div|li)>',
@@ -125,29 +196,26 @@ def parse_cantones_html(html: str) -> list[dict[str, Any]]:
             flags=re.I | re.S,
         )
     )
-
-    if card_matches:
-        for m in card_matches:
-            block = m.group(1)
-            t_match = re.search(r"<h[1-5][^>]*>(.*?)</h[1-5]>", block, flags=re.I | re.S)
-            if not t_match:
-                continue
-            title = html_lib.unescape(re.sub(r"<[^>]+>", "", t_match.group(1))).strip()
-            title = re.sub(r"\s+", " ", title)
-            key = normalize_title(title)
-            if not key or len(key) < 2 or key in seen:
-                continue
-            seen.add(key)
-
-            movies.append(
-                {
-                    "title": title,
-                    "cinema": "cantones",
-                    "trailerUrl": f"https://www.youtube.com/results?search_query={urllib.parse.quote(title + ' trailer VOSE')}",
-                    "sessions": extract_sessions_from_block(block, today_iso),
-                }
-            )
-    return movies
+    for m in card_matches:
+        block = m.group(1)
+        t_match = re.search(r"<h[1-5][^>]*>(.*?)</h[1-5]>", block, flags=re.I | re.S)
+        if not t_match:
+            continue
+        title = html_lib.unescape(re.sub(r"<[^>]+>", "", t_match.group(1))).strip()
+        title = re.sub(r"\s+", " ", title)
+        key = normalize_title(title)
+        if not key or len(key) < 2 or key in seen:
+            continue
+        seen.add(key)
+        fallback.append(
+            {
+                "title": title,
+                "cinema": "cantones",
+                "trailerUrl": f"https://www.youtube.com/results?search_query={urllib.parse.quote(title + ' trailer VOSE')}",
+                "sessions": extract_sessions_from_block(block, today_iso),
+            }
+        )
+    return fallback
 
 
 def _walk_json_for_showtimes(obj: Any, today_iso: str, found: dict[str, list[dict[str, Any]]]) -> None:
@@ -331,12 +399,6 @@ def main() -> None:
     with open("cartelera.json", "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
     print(f"Generado cartelera.json: {len(data['movies'])} películas.")
-
-    raw = http_get_text(CANTONES_CARTELERA_URL) or ""
-    print(f"[DEBUG] Largo HTML Cantones: {len(raw)}")
-    hits = re.findall(r".{0,40}\b(?:1[1-9]|2[0-3]):[0-5]\d\b.{0,40}", raw)
-    for h in hits[:8]:
-        print(f"[DEBUG] {h!r}")
 
 
 if __name__ == "__main__":
