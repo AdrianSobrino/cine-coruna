@@ -337,3 +337,7 @@ def main() -> None:
     hits = re.findall(r".{0,40}\b(?:1[1-9]|2[0-3]):[0-5]\d\b.{0,40}", raw)
     for h in hits[:8]:
         print(f"[DEBUG] {h!r}")
+
+
+if __name__ == "__main__":
+    main()
