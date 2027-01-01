@@ -14,6 +14,7 @@ Uso:
 from __future__ import annotations
 
 import datetime as dt
+import html as html_lib
 import json
 import os
 import re
@@ -44,9 +45,61 @@ def normalize_title(title: str) -> str:
 
 def detect_lang(text: str) -> str:
     """Detecta si una sesión es VOSE o ESP."""
-    if re.search(r"\b(vose|v\.o\.s\.e\.|subtitulada|versión original)\b", text, re.I):
+    if re.search(r"\b(vose|v\.o\.s\.e\.|subtitulada|versión original|version original)\b", text, re.I):
         return "VOSE"
     return "ESP"
+
+
+def is_valid_cinema_time(time_str: str) -> bool:
+    """Filtra horas típicas de ruido/widgets (como 00:00 o 01:00 aislados)."""
+    parts = time_str.split(":")
+    if len(parts) != 2:
+        return False
+    hh, mm = int(parts[0]), int(parts[1])
+    if hh == 0 and mm == 0:
+        return False
+    # Horario habitual de salas (incluye sesiones nocturnas hasta las 01:59)
+    return (11 <= hh <= 23) or (hh in (1, 2) and mm >= 15)
+
+
+def extract_sessions_from_block(block_html: str, default_day: str) -> list[dict[str, Any]]:
+    """Extrae sesiones (día, hora, idioma, sala) dentro del bloque HTML de una película."""
+    clean_text = html_lib.unescape(re.sub(r"<[^>]+>", " ", block_html))
+    clean_text = re.sub(r"\s+", " ", clean_text)
+
+    candidates = re.findall(r"\b([012]?\d:[0-5]\d)\b", block_html)
+    sessions: list[dict[str, Any]] = []
+    seen_times: set[str] = set()
+
+    for raw_t in candidates:
+        hh, mm = map(int, raw_t.split(":"))
+        if hh > 23 or mm > 59:
+            continue
+        norm_t = f"{hh:02d}:{mm:02d}"
+        if not is_valid_cinema_time(norm_t) or norm_t in seen_times:
+            continue
+        seen_times.add(norm_t)
+
+        # Busca pista de sala cerca de la hora si existe
+        sala_match = re.search(r"(?:sala|auditorio|screen)\s*([0-9]{1,2}|[a-z0-9-]+)", clean_text, re.I)
+        sala = f"SALA {sala_match.group(1).upper()}" if sala_match else "—"
+
+        # Detecta idioma mirando contexto cercano a la hora
+        ctx_match = re.search(rf".{{0,40}}\b{re.escape(raw_t)}\b.{{0,40}}", clean_text)
+        ctx = ctx_match.group(0) if ctx_match else clean_text
+        lang = detect_lang(ctx)
+
+        sessions.append(
+            {
+                "day": default_day,
+                "time": norm_t,
+                "lang": lang,
+                "sala": sala,
+            }
+        )
+
+    sessions.sort(key=lambda s: s["time"])
+    return sessions[:12]
 
 
 def http_get_text(url: str, timeout: int = 20) -> str | None:
@@ -81,24 +134,72 @@ def http_get_json(url: str, timeout: int = 15) -> dict[str, Any] | None:
 def parse_cantones_html(html: str, is_upcoming: bool = False) -> list[dict[str, Any]]:
     """
     Parser heurístico para Cantones Cines.
-    Si la web cambia su estructura HTML, conviene ajustar los patrones.
+    Intenta acotar cada película a su propio bloque HTML para no mezclar horarios.
     """
     movies: list[dict[str, Any]] = []
+    today_iso = dt.date.today().isoformat()
+
+    # Intenta dividir por tarjetas/artículos si existen
+    card_matches = list(
+        re.finditer(
+            r'<(?:article|div|li)[^>]*class="[^"]*(?:movie|pelicula|film|card|item)[^"]*"[^>]*>(.*?)</(?:article|div|li)>',
+            html,
+            flags=re.I | re.S,
+        )
+    )
+
+    seen: set[str] = set()
+
+    if card_matches:
+        for m in card_matches:
+            block = m.group(1)
+            t_match = re.search(
+                r'<h[1-5][^>]*>(.*?)</h[1-5]>',
+                block,
+                flags=re.I | re.S,
+            )
+            if not t_match:
+                continue
+            title = html_lib.unescape(re.sub(r"<[^>]+>", "", t_match.group(1))).strip()
+            title = re.sub(r"\s+", " ", title)
+            key = normalize_title(title)
+            if not key or len(key) < 2 or key in seen:
+                continue
+            seen.add(key)
+
+            item: dict[str, Any] = {
+                "title": title,
+                "cinema": "cantones",
+                "duration": None,
+                "synopsis": "",
+                "rtScore": None,
+                "trailerUrl": f"https://www.youtube.com/results?search_query={urllib.parse.quote(title + ' trailer VOSE')}",
+                "trailerEmbed": "",
+            }
+            if is_upcoming:
+                item["release"] = "PRÓXIMAMENTE"
+            else:
+                item["sessions"] = extract_sessions_from_block(block, today_iso)
+            movies.append(item)
+
+    if movies:
+        return movies
+
+    # Fallback a títulos si no se detectan tarjetas claras
     title_matches = re.findall(
         r'<h[234][^>]*class="[^"]*(?:title|pelicula|movie|film)[^"]*"[^>]*>(.*?)</h[234]>',
         html,
         flags=re.I | re.S,
     )
-    seen: set[str] = set()
     for raw_title in title_matches:
-        title = re.sub(r"<[^>]+>", "", raw_title).strip()
+        title = html_lib.unescape(re.sub(r"<[^>]+>", "", raw_title)).strip()
         title = re.sub(r"\s+", " ", title)
         key = normalize_title(title)
         if not key or len(key) < 2 or key in seen:
             continue
         seen.add(key)
 
-        item: dict[str, Any] = {
+        item = {
             "title": title,
             "cinema": "cantones",
             "duration": None,
@@ -110,24 +211,53 @@ def parse_cantones_html(html: str, is_upcoming: bool = False) -> list[dict[str, 
         if is_upcoming:
             item["release"] = "PRÓXIMAMENTE"
         else:
-            times = sorted(set(re.findall(r"\b([012]?\d:[0-5]\d)\b", html)))[:4]
-            item["sessions"] = [
-                {"day": dt.date.today().isoformat(), "time": t, "lang": "VOSE", "sala": "SALA"}
-                for t in times
-            ]
+            item["sessions"] = []
         movies.append(item)
     return movies
 
 
+def _walk_json_for_showtimes(obj: Any, today_iso: str, found: dict[str, list[dict[str, Any]]]) -> None:
+    """Recorre estructuras JSON embebidas buscando títulos y horas de sesión."""
+    if isinstance(obj, dict):
+        title = obj.get("title") or obj.get("name")
+        showtimes = obj.get("showtimes") or obj.get("sessions") or obj.get("performances")
+        if isinstance(title, str) and isinstance(showtimes, list):
+            key = normalize_title(title)
+            if key:
+                for st in showtimes:
+                    if isinstance(st, dict):
+                        t_raw = str(st.get("time") or st.get("startTime") or st.get("hour") or "")
+                        m = re.search(r"\b([012]?\d:[0-5]\d)\b", t_raw)
+                        if m:
+                            hh, mm = map(int, m.group(1).split(":"))
+                            norm_t = f"{hh:02d}:{mm:02d}"
+                            if is_valid_cinema_time(norm_t):
+                                day = str(st.get("day") or st.get("date") or today_iso)[:10]
+                                desc = json.dumps(st, ensure_ascii=False)
+                                found.setdefault(key, []).append(
+                                    {
+                                        "day": day,
+                                        "time": norm_t,
+                                        "lang": detect_lang(desc),
+                                        "sala": str(st.get("screen") or st.get("auditorium") or "—"),
+                                    }
+                                )
+        for v in obj.values():
+            _walk_json_for_showtimes(v, today_iso, found)
+    elif isinstance(obj, list):
+        for item in obj:
+            _walk_json_for_showtimes(item, today_iso, found)
+
+
 def fetch_cinesa_marineda() -> list[dict[str, Any]]:
     """
-    Intenta leer Cinesa Marineda.
-    Si la web bloquea o cambia su carga dinámica, devuelve lista vacía sin romper el pipeline.
+    Intenta leer Cinesa Marineda y extraer sesiones si están presentes en __NEXT_DATA__.
     """
     html = http_get_text(CINESA_MARINEDA_URL)
     if not html:
         return []
 
+    today_iso = dt.date.today().isoformat()
     next_data = re.search(
         r'<script id="__NEXT_DATA__" type="application/json">(.*?)</script>',
         html,
@@ -137,18 +267,24 @@ def fetch_cinesa_marineda() -> list[dict[str, Any]]:
     if next_data:
         try:
             payload = json.loads(next_data.group(1))
+            showtimes_by_key: dict[str, list[dict[str, Any]]] = {}
+            _walk_json_for_showtimes(payload, today_iso, showtimes_by_key)
+
             raw_str = json.dumps(payload)
             titles = sorted(set(re.findall(r'"title"\s*:\s*"([^"]{2,80})"', raw_str)))
             for t in titles[:25]:
                 if any(w in t.lower() for w in ("cookie", "cinesa", "marineda", "privacidad")):
                     continue
-                results.append(
-                    {
-                        "title": t,
-                        "cinema": "marineda",
-                        "sessions": [],
-                    }
-                )
+                key = normalize_title(t)
+                sessions = showtimes_by_key.get(key, [])
+                if sessions:
+                    results.append(
+                        {
+                            "title": html_lib.unescape(t),
+                            "cinema": "marineda",
+                            "sessions": sessions[:12],
+                        }
+                    )
         except Exception as exc:
             print(f"[WARN] No se pudo parsear __NEXT_DATA__ de Cinesa: {exc}")
     return results
