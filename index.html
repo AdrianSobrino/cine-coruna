@@ -20,6 +20,8 @@
       --rule: rgba(29, 28, 26, 0.24);
       --stamp-red: #b5211c;
       --stamp-red-soft: rgba(181, 33, 28, 0.09);
+      --stamp-blue: #0047ab;
+      --stamp-blue-soft: rgba(0, 71, 171, 0.09);
       --font-mono: "Courier Prime", "Courier New", monospace;
       --font-tech: "Space Mono", monospace;
       --font-dot: "VT323", monospace;
@@ -83,43 +85,6 @@
       letter-spacing: 0.08em;
       text-transform: uppercase;
       margin-top: 3px;
-    }
-
-    .vose-toggle {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 11px;
-      border-radius: 3px;
-      border: 1.5px solid rgba(241, 237, 228, 0.35);
-      background: transparent;
-      color: #d6d0c4;
-      font-family: var(--font-tech);
-      font-size: 0.66rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .vose-toggle .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #777166;
-    }
-
-    .vose-toggle.active {
-      border-color: #d93832;
-      background: rgba(181, 33, 28, 0.18);
-      color: #ff7a75;
-      box-shadow: 0 0 0 1px rgba(217, 56, 50, 0.25) inset;
-    }
-
-    .vose-toggle.active .dot {
-      background: #ff4f49;
-      box-shadow: 0 0 8px rgba(255, 79, 73, 0.8);
     }
 
     .day-strip {
@@ -222,19 +187,36 @@
     .ticket-kicker { font-family: var(--font-tech); font-size: 0.56rem; letter-spacing: 0.1em; color: var(--ink-muted); text-transform: uppercase; margin-bottom: 4px; }
     .ticket-title { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: clamp(1.12rem, 4.8vw, 1.32rem); font-weight: 800; line-height: 1.06; text-transform: uppercase; color: var(--ink); }
 
-    .vose-stamp {
+    .lang-badges {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
       flex-shrink: 0;
-      padding: 3px 6px;
-      border: 2px solid var(--stamp-red);
-      color: var(--stamp-red);
-      background: var(--stamp-red-soft);
+      margin-top: 2px;
+    }
+
+    .lang-stamp {
+      padding: 2px 6px;
       font-family: var(--font-tech);
-      font-size: 0.6rem;
+      font-size: 0.56rem;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      transform: rotate(-4deg);
-      margin-top: 4px;
+      white-space: nowrap;
+    }
+
+    .lang-stamp.vose {
+      border: 2px solid var(--stamp-red);
+      color: var(--stamp-red);
+      background: var(--stamp-red-soft);
+      transform: rotate(-3deg);
+    }
+
+    .lang-stamp.esp {
+      border: 1.5px solid var(--stamp-blue);
+      color: var(--stamp-blue);
+      background: var(--stamp-blue-soft);
     }
 
     .ticket-specs {
@@ -338,10 +320,6 @@
           <div class="brand-title">Cine Coruña</div>
           <div class="brand-sub">Cantones · Cinesa Marineda</div>
         </div>
-        <button type="button" id="voseToggle" class="vose-toggle active" aria-pressed="true">
-          <span class="dot"></span>
-          Solo VOSE
-        </button>
       </div>
       <div class="day-strip" id="dayStrip"></div>
     </header>
@@ -363,7 +341,7 @@
     <div class="sheet-card" role="dialog" aria-modal="true">
       <div class="sheet-head">
         <div>
-          <div class="sheet-kicker" id="sheetLang">VOSE</div>
+          <div class="sheet-kicker" id="sheetLang">V.O.S.E.</div>
           <div class="sheet-title" id="sheetMovie">Película</div>
         </div>
         <button type="button" class="sheet-close" id="sheetClose" aria-label="Cerrar">&times;</button>
@@ -396,13 +374,13 @@
     <div class="trailer-modal" role="dialog" aria-modal="true">
       <div class="trailer-modal-header">
         <div>
-          <div class="trailer-modal-kicker">● Tráiler Oficial · VOSE</div>
+          <div class="trailer-modal-kicker">● Tráiler Oficial</div>
           <div class="trailer-modal-title" id="trailerModalTitle">Película</div>
         </div>
         <button type="button" class="trailer-modal-close" id="trailerModalClose" aria-label="Cerrar">&times;</button>
       </div>
       <div class="trailer-frame-wrap">
-        <iframe id="trailerIframe" src="" title="Tráiler VOSE" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        <iframe id="trailerIframe" src="" title="Tráiler" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
       </div>
       <div class="trailer-modal-footer">
         <span>Subtítulos activados si están disponibles</span>
@@ -439,15 +417,17 @@
 
     let MOVIES = FALLBACK_MOVIES;
     let selectedDay = DAYS[0].key;
-    let onlyVose = true;
     let activeBooking = null;
     let ticketQty = 1;
 
     const dayStrip = document.getElementById("dayStrip");
     const movieList = document.getElementById("movieList");
     const metaCount = document.getElementById("metaCount");
-    const voseToggle = document.getElementById("voseToggle");
     const appFooter = document.getElementById("appFooter");
+
+    function formatLangLabel(lang) {
+      return String(lang || "").toUpperCase() === "VOSE" ? "V.O.S.E." : "CASTELLANO";
+    }
 
     function renderDays() {
       dayStrip.innerHTML = DAYS.map((d) => `
@@ -469,8 +449,8 @@
     function renderMovies() {
       const filtered = MOVIES.map((m) => {
         const sessions = m.sessions || { cantones: [], marineda: [] };
-        const cantones = (sessions.cantones || []).filter((s) => (!s.day || s.day === selectedDay) && (!onlyVose || s.lang === "VOSE"));
-        const marineda = (sessions.marineda || []).filter((s) => (!s.day || s.day === selectedDay) && (!onlyVose || s.lang === "VOSE"));
+        const cantones = (sessions.cantones || []).filter((s) => !s.day || s.day === selectedDay);
+        const marineda = (sessions.marineda || []).filter((s) => !s.day || s.day === selectedDay);
         return { ...m, _cantones: cantones, _marineda: marineda };
       }).filter((m) => m._cantones.length > 0 || m._marineda.length > 0);
 
@@ -480,14 +460,20 @@
         movieList.innerHTML = `
           <div class="empty-state">
             No hay sesiones para este día.<br/>
-            Prueba a desactivar el filtro <strong>Solo VOSE</strong> o cambiar de fecha.
+            Prueba a cambiar de fecha en la barra superior.
           </div>
         `;
         return;
       }
 
       movieList.innerHTML = filtered.map((m) => {
-        const hasVose = [...m._cantones, ...m._marineda].some((s) => s.lang === "VOSE");
+        const allSessions = [...m._cantones, ...m._marineda];
+        const langsPresent = new Set(allSessions.map((s) => (String(s.lang || "").toUpperCase() === "VOSE" ? "VOSE" : "ESP")));
+        const badgesHtml = [
+          langsPresent.has("VOSE") ? `<span class="lang-stamp vose">V.O.S.E.</span>` : "",
+          langsPresent.has("ESP") ? `<span class="lang-stamp esp">CASTELLANO</span>` : ""
+        ].filter(Boolean).join("");
+
         const rtHtml = m.rtScore != null
           ? `<span class="rt-badge ${m.rtScore >= 60 ? "fresh" : ""}">RT ${m.rtScore}%</span>`
           : "";
@@ -515,20 +501,24 @@
                 <span class="loc">${c.loc}</span>
               </div>
               <div class="times-grid">
-                ${list.map((s) => `
-                  <button
-                    type="button"
-                    class="time-stamp ${s.lang === "VOSE" ? "is-vose" : ""}"
-                    data-movie="${encodeURIComponent(m.title)}"
-                    data-cinema="${cid}"
-                    data-time="${s.time}"
-                    data-lang="${s.lang || "ESP"}"
-                    data-sala="${s.sala || "—"}"
-                  >
-                    <span class="t-hour">${s.time}</span>
-                    <span class="t-lang">${s.lang || "ESP"}</span>
-                  </button>
-                `).join("")}
+                ${list.map((s) => {
+                  const isVose = String(s.lang || "").toUpperCase() === "VOSE";
+                  const langText = isVose ? "V.O.S.E." : "CAST.";
+                  return `
+                    <button
+                      type="button"
+                      class="time-stamp ${isVose ? "is-vose" : ""}"
+                      data-movie="${encodeURIComponent(m.title)}"
+                      data-cinema="${cid}"
+                      data-time="${s.time}"
+                      data-lang="${isVose ? "VOSE" : "ESP"}"
+                      data-sala="${s.sala || "—"}"
+                    >
+                      <span class="t-hour">${s.time}</span>
+                      <span class="t-lang">${langText}</span>
+                    </button>
+                  `;
+                }).join("")}
               </div>
             </div>
           `;
@@ -543,7 +533,7 @@
                   <div class="ticket-kicker">${m.genre || "Cine"} · ${m.rating || "TP"}</div>
                   <h2 class="ticket-title">${m.title}</h2>
                 </div>
-                ${hasVose ? `<span class="vose-stamp">VOSE</span>` : ""}
+                <div class="lang-badges">${badgesHtml}</div>
               </div>
 
               <div class="ticket-specs">
@@ -610,7 +600,7 @@
     function updateBookingUI() {
       if (!activeBooking) return;
       const c = CINEMAS[activeBooking.cinema];
-      document.getElementById("sheetLang").textContent = activeBooking.lang;
+      document.getElementById("sheetLang").textContent = formatLangLabel(activeBooking.lang);
       document.getElementById("sheetMovie").textContent = activeBooking.movie;
       document.getElementById("sheetCinema").textContent = c.name;
       document.getElementById("sheetTime").textContent = activeBooking.time;
@@ -658,13 +648,6 @@
 
     document.getElementById("trailerModalClose").addEventListener("click", closeTrailer);
     trailerBackdrop.addEventListener("click", (e) => { if (e.target === trailerBackdrop) closeTrailer(); });
-
-    voseToggle.addEventListener("click", () => {
-      onlyVose = !onlyVose;
-      voseToggle.classList.toggle("active", onlyVose);
-      voseToggle.setAttribute("aria-pressed", String(onlyVose));
-      renderMovies();
-    });
 
     async function loadCartelera() {
       try {
