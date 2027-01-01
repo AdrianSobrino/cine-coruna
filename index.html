@@ -33,8 +33,7 @@
     }
 
     body {
-      background:
-        radial-gradient(circle at 50% 0%, #201f1c 0%, var(--bg-room) 62%);
+      background: radial-gradient(circle at 50% 0%, #201f1c 0%, var(--bg-room) 62%);
       color: var(--paper);
       font-family: var(--font-mono);
       min-height: 100vh;
@@ -48,9 +47,6 @@
       margin: 0 auto;
     }
 
-    /* ===========================
-       CABECERA FIJA
-       =========================== */
     .topbar {
       position: sticky;
       top: 0;
@@ -126,7 +122,6 @@
       box-shadow: 0 0 8px rgba(255, 79, 73, 0.8);
     }
 
-    /* Selector de días */
     .day-strip {
       display: flex;
       gap: 8px;
@@ -135,9 +130,7 @@
       scrollbar-width: none;
     }
 
-    .day-strip::-webkit-scrollbar {
-      display: none;
-    }
+    .day-strip::-webkit-scrollbar { display: none; }
 
     .day-btn {
       flex: 0 0 auto;
@@ -153,59 +146,10 @@
       transition: all 0.15s ease;
     }
 
-    .day-btn .d-label {
-      display: block;
-      font-size: 0.58rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
+    .day-btn .d-label { display: block; font-size: 0.58rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .day-btn .d-num { display: block; font-size: 0.86rem; font-weight: 700; margin-top: 1px; }
+    .day-btn.active { background: var(--paper); color: var(--ink); border-color: var(--paper); }
 
-    .day-btn .d-num {
-      display: block;
-      font-size: 0.86rem;
-      font-weight: 700;
-      margin-top: 1px;
-    }
-
-    .day-btn.active {
-      background: var(--paper);
-      color: var(--ink);
-      border-color: var(--paper);
-    }
-
-    /* Pestañas Cartelera / Próximamente (más discretas) */
-    .mode-tabs {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .mode-tab {
-      padding: 3px 8px;
-      border: 1px solid rgba(241, 237, 228, 0.2);
-      border-radius: 2px;
-      background: transparent;
-      color: #a39c8e;
-      font-family: var(--font-tech);
-      font-size: 0.56rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .mode-tab.active {
-      background: var(--paper);
-      color: var(--ink);
-      border-color: var(--paper);
-    }
-
-    .day-strip.hidden {
-      display: none;
-    }
-
-    /* Resumen rápido */
     .meta-bar {
       display: flex;
       align-items: center;
@@ -219,9 +163,6 @@
       text-transform: uppercase;
     }
 
-    /* ===========================
-       LISTA DE TICKETS TÉRMICOS
-       =========================== */
     .movie-list {
       padding: 6px 14px 20px;
       display: flex;
@@ -232,13 +173,7 @@
     .ticket-card {
       position: relative;
       background:
-        repeating-linear-gradient(
-          0deg,
-          rgba(0, 0, 0, 0.012) 0px,
-          rgba(0, 0, 0, 0.012) 2px,
-          transparent 2px,
-          transparent 4px
-        ),
+        repeating-linear-gradient(0deg, rgba(0,0,0,0.012) 0px, rgba(0,0,0,0.012) 2px, transparent 2px, transparent 4px),
         linear-gradient(165deg, #f5f2eb 0%, var(--paper) 60%, var(--paper-dark) 100%);
       color: var(--ink);
       padding: 16px 16px 14px;
@@ -248,9 +183,7 @@
       overflow: hidden;
     }
 
-    /* Muescas laterales de troquel */
-    .ticket-card::before,
-    .ticket-card::after {
+    .ticket-card::before, .ticket-card::after {
       content: "";
       position: absolute;
       top: 46%;
@@ -261,11 +194,9 @@
       transform: translateY(-50%);
       z-index: 2;
     }
-
     .ticket-card::before { left: -9px; }
     .ticket-card::after { right: -9px; }
 
-    /* Cuadradito negro del sensor óptico */
     .optical-mark {
       position: absolute;
       right: 0;
@@ -276,10 +207,7 @@
       z-index: 3;
     }
 
-    .ticket-inner {
-      position: relative;
-      z-index: 1;
-    }
+    .ticket-inner { position: relative; z-index: 1; }
 
     .ticket-head {
       display: flex;
@@ -291,30 +219,8 @@
       margin-bottom: 10px;
     }
 
-    .ticket-kicker {
-      font-family: var(--font-tech);
-      font-size: 0.56rem;
-      letter-spacing: 0.1em;
-      color: var(--ink-muted);
-      text-transform: uppercase;
-      margin-bottom: 4px;
-    }
-
-    .ticket-title {
-      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-      font-size: clamp(1.12rem, 4.8vw, 1.32rem);
-      font-weight: 800;
-      line-height: 1.06;
-      letter-spacing: 0.015em;
-      text-transform: uppercase;
-      color: var(--ink);
-      word-break: normal;
-      overflow-wrap: normal;
-      hyphens: none;
-      text-wrap: balance;
-      display: block;
-      max-width: 100%;
-    }
+    .ticket-kicker { font-family: var(--font-tech); font-size: 0.56rem; letter-spacing: 0.1em; color: var(--ink-muted); text-transform: uppercase; margin-bottom: 4px; }
+    .ticket-title { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: clamp(1.12rem, 4.8vw, 1.32rem); font-weight: 800; line-height: 1.06; text-transform: uppercase; color: var(--ink); }
 
     .vose-stamp {
       flex-shrink: 0;
@@ -331,7 +237,6 @@
       margin-top: 4px;
     }
 
-    /* Bloque de datos tipo entrada antigua */
     .ticket-specs {
       display: grid;
       grid-template-columns: 1.2fr 0.9fr 1fr;
@@ -341,629 +246,78 @@
       border-bottom: 1px dashed var(--rule);
     }
 
-    .spec-col .spec-label {
-      display: block;
-      font-family: var(--font-tech);
-      font-size: 0.52rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
-      margin-bottom: 2px;
-    }
+    .spec-col .spec-label { display: block; font-family: var(--font-tech); font-size: 0.52rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 2px; }
+    .spec-val { font-family: var(--font-dot); font-size: 1.18rem; line-height: 1; color: var(--ink); text-transform: uppercase; }
 
-    .spec-val {
-      font-family: var(--font-dot);
-      font-size: 1.18rem;
-      line-height: 1;
-      color: var(--ink);
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-    }
+    .ticket-actions-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+    .synopsis-toggle { background: transparent; border: none; padding: 4px 0; font-family: var(--font-tech); font-size: 0.66rem; font-weight: 700; letter-spacing: 0.06em; color: var(--ink-muted); cursor: pointer; text-transform: uppercase; }
+    .trailer-btn { display: inline-flex; align-items: center; gap: 5px; padding: 4px 8px; background: var(--stamp-red-soft); border: 1.5px solid var(--stamp-red); border-radius: 2px; color: var(--stamp-red); font-family: var(--font-tech); font-size: 0.62rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; cursor: pointer; }
 
-    .spec-val.duration-highlight {
-      font-weight: 700;
-      color: var(--ink);
-      letter-spacing: 0.05em;
-    }
+    .synopsis-drawer { max-height: 0; overflow: hidden; transition: max-height 0.28s ease, margin-bottom 0.28s ease, opacity 0.25s ease; opacity: 0; margin-bottom: 0; }
+    .synopsis-drawer.open { max-height: 240px; opacity: 1; margin-bottom: 10px; }
+    .synopsis-box { padding: 9px 11px; background: rgba(35, 34, 32, 0.055); border-left: 3px solid var(--ink); font-family: var(--font-mono); font-size: 0.72rem; line-height: 1.48; color: var(--ink); }
 
-    /* Barra de acciones: Sinopsis + Tráiler VOSE */
-    .ticket-actions-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-      flex-wrap: wrap;
-    }
-
-    .synopsis-toggle {
-      background: transparent;
-      border: none;
-      padding: 4px 0;
-      font-family: var(--font-tech);
-      font-size: 0.66rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      color: var(--ink-muted);
-      cursor: pointer;
-      text-transform: uppercase;
-      transition: color 0.15s ease;
-    }
-
-    .synopsis-toggle:hover,
-    .synopsis-toggle[aria-expanded="true"] {
-      color: var(--ink);
-    }
-
-    .trailer-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 4px 8px;
-      background: var(--stamp-red-soft);
-      border: 1.5px solid var(--stamp-red);
-      border-radius: 2px;
-      color: var(--stamp-red);
-      font-family: var(--font-tech);
-      font-size: 0.62rem;
-      font-weight: 700;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: transform 0.12s ease, background 0.12s ease;
-    }
-
-    .trailer-btn:active {
-      transform: scale(0.95);
-      background: rgba(181, 33, 28, 0.2);
-    }
-
-    /* Contenedor desplegable de sinopsis */
-    .synopsis-drawer {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.28s ease, margin-bottom 0.28s ease, opacity 0.25s ease;
-      opacity: 0;
-      margin-bottom: 0;
-    }
-
-    .synopsis-drawer.open {
-      max-height: 240px;
-      opacity: 1;
-      margin-bottom: 10px;
-    }
-
-    .synopsis-box {
-      padding: 9px 11px;
-      background: rgba(35, 34, 32, 0.055);
-      border-left: 3px solid var(--ink);
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      line-height: 1.48;
-      color: var(--ink);
-    }
-
-    /* Filas de cines y horarios */
-    .cinemas-container {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      margin-bottom: 12px;
-    }
-
-    .cinema-row {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .cinema-name {
-      font-family: var(--font-tech);
-      font-size: 0.62rem;
-      font-weight: 700;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
-      color: var(--ink);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .cinema-name span.loc {
-      font-weight: 400;
-      color: var(--ink-muted);
-      font-size: 0.56rem;
-    }
-
-    .times-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-    }
+    .cinemas-container { display: flex; flex-direction: column; gap: 9px; margin-bottom: 12px; }
+    .cinema-row { display: flex; flex-direction: column; gap: 5px; }
+    .cinema-name { font-family: var(--font-tech); font-size: 0.62rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink); display: flex; align-items: center; justify-content: space-between; }
+    .cinema-name span.loc { font-weight: 400; color: var(--ink-muted); font-size: 0.56rem; }
+    .times-grid { display: flex; flex-wrap: wrap; gap: 7px; }
 
     .time-stamp {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-width: 66px;
-      padding: 6px 8px;
-      border: 1.5px solid #0047AB;
-      background: rgba(0, 71, 171, 0.1);
-      color: #0047AB;
-      cursor: pointer;
-      transition: transform 0.1s ease, background 0.12s ease;
+      display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+      min-width: 66px; padding: 6px 8px; border: 1.5px solid #0047AB; background: rgba(0, 71, 171, 0.1); color: #0047AB; cursor: pointer;
     }
+    .time-stamp .t-hour { font-family: var(--font-tech); font-size: 0.84rem; font-weight: 700; line-height: 1.1; }
+    .time-stamp .t-lang { font-family: var(--font-tech); font-size: 0.5rem; letter-spacing: 0.08em; text-transform: uppercase; margin-top: 2px; font-weight: 700; }
+    .time-stamp.is-vose { border-color: #FF5F1F; background: rgba(255, 95, 31, 0.16); color: #FF5F1F; }
 
-    .time-stamp:active {
-      transform: scale(0.95);
-    }
-
-    .time-stamp .t-hour {
-      font-family: var(--font-tech);
-      font-size: 0.84rem;
-      font-weight: 700;
-      line-height: 1.1;
-    }
-
-    .time-stamp .t-lang {
-      font-family: var(--font-tech);
-      font-size: 0.5rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-top: 2px;
-      font-weight: 700;
-    }
-
-    .time-stamp.is-vose {
-      border-color: #0047AB;
-      background: rgba(0, 71, 171, 0.16);
-      color: #0047AB;
-    }
-
-    .time-stamp:active {
-      transform: scale(0.95);
-    }
-
-    .time-stamp .t-hour {
-      font-family: var(--font-tech);
-      font-size: 0.84rem;
-      font-weight: 700;
-      line-height: 1.1;
-    }
-
-    .time-stamp .t-lang {
-      font-family: var(--font-tech);
-      font-size: 0.5rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-top: 2px;
-      font-weight: 700;
-    }
-
-    .time-stamp.is-vose {
-      border-color: #FF5F1F;
-      background: rgba(255, 95, 31, 0.16);
-      color: #FF5F1F;
-    }
-
-    /* Pie del ticket */
-    .ticket-foot {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding-top: 8px;
-      border-top: 1px solid var(--rule);
-      font-family: var(--font-tech);
-      font-size: 0.54rem;
-      color: var(--ink-muted);
-      letter-spacing: 0.06em;
-    }
-
-    .rt-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 2px 6px;
-      border: 1.5px solid var(--ink);
-      background: rgba(29, 28, 26, 0.06);
-      color: var(--ink);
-      font-family: var(--font-tech);
-      font-size: 0.56rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      white-space: nowrap;
-    }
-
-    .rt-badge.fresh {
-      border-color: var(--stamp-red);
-      color: var(--stamp-red);
-      background: var(--stamp-red-soft);
-    }
-
-    .upcoming-card {
-      position: relative;
-      background:
-        repeating-linear-gradient(
-          0deg,
-          rgba(0, 0, 0, 0.012) 0px,
-          rgba(0, 0, 0, 0.012) 2px,
-          transparent 2px,
-          transparent 4px
-        ),
-        linear-gradient(165deg, #f5f2eb 0%, var(--paper) 60%, var(--paper-dark) 100%);
-      color: var(--ink);
-      padding: 12px 14px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
-      border-top: 2px dashed rgba(29, 28, 26, 0.25);
-      border-bottom: 2px dashed rgba(29, 28, 26, 0.25);
-    }
-
-    .upcoming-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-
-    .upcoming-date {
-      flex-shrink: 0;
-      padding: 2px 6px;
-      border: 1.5px solid var(--ink);
-      font-family: var(--font-tech);
-      font-size: 0.56rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      white-space: nowrap;
-    }
-
-    .upcoming-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-family: var(--font-tech);
-      font-size: 0.58rem;
-      color: var(--ink-muted);
-      text-transform: uppercase;
-      padding-top: 6px;
-      border-top: 1px dashed var(--rule);
-    }
+    .ticket-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 8px; border-top: 1px solid var(--rule); font-family: var(--font-tech); font-size: 0.54rem; color: var(--ink-muted); letter-spacing: 0.06em; }
+    .rt-badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 6px; border: 1.5px solid var(--ink); background: rgba(29, 28, 26, 0.06); color: var(--ink); font-family: var(--font-tech); font-size: 0.56rem; font-weight: 700; }
+    .rt-badge.fresh { border-color: var(--stamp-red); color: var(--stamp-red); background: var(--stamp-red-soft); }
 
     .barcode {
-      height: 18px;
-      width: 90px;
-      background: repeating-linear-gradient(
-        90deg,
-        var(--ink) 0px,
-        var(--ink) 2px,
-        transparent 2px,
-        transparent 4px,
-        var(--ink) 4px,
-        var(--ink) 5px,
-        transparent 5px,
-        transparent 8px,
-        var(--ink) 8px,
-        var(--ink) 11px,
-        transparent 11px,
-        transparent 13px
-      );
-      opacity: 0.78;
+      height: 18px; width: 90px; opacity: 0.78;
+      background: repeating-linear-gradient(90deg, var(--ink) 0px, var(--ink) 2px, transparent 2px, transparent 4px, var(--ink) 4px, var(--ink) 5px, transparent 5px, transparent 8px, var(--ink) 8px, var(--ink) 11px, transparent 11px, transparent 13px);
     }
 
-    .empty-state {
-      text-align: center;
-      padding: 40px 20px;
-      border: 1px dashed rgba(241, 237, 228, 0.25);
-      color: #bdb6a8;
-      font-family: var(--font-tech);
-      font-size: 0.78rem;
-      line-height: 1.5;
-    }
+    .empty-state { text-align: center; padding: 40px 20px; border: 1px dashed rgba(241, 237, 228, 0.25); color: #bdb6a8; font-family: var(--font-tech); font-size: 0.78rem; line-height: 1.5; }
 
-    /* ===========================
-       RESGUARDO DE COMPRA (BOTTOM SHEET)
-       =========================== */
-    .sheet-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 60;
-      background: rgba(8, 8, 8, 0.78);
-      backdrop-filter: blur(5px);
-      -webkit-backdrop-filter: blur(5px);
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease;
-    }
+    .sheet-backdrop { position: fixed; inset: 0; z-index: 60; background: rgba(8, 8, 8, 0.78); backdrop-filter: blur(5px); display: flex; align-items: flex-end; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.2s ease; }
+    .sheet-backdrop.open { opacity: 1; pointer-events: auto; }
+    .sheet-card { width: 100%; max-width: 480px; background: var(--paper); color: var(--ink); padding: 18px 18px 26px; border-top: 3px dashed rgba(29, 28, 26, 0.35); transform: translateY(100%); transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1); }
+    .sheet-backdrop.open .sheet-card { transform: translateY(0); }
+    .sheet-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--rule); margin-bottom: 12px; }
+    .sheet-kicker { font-family: var(--font-tech); font-size: 0.58rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--stamp-red); font-weight: 700; }
+    .sheet-title { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 1.2rem; font-weight: 800; text-transform: uppercase; margin-top: 2px; }
+    .sheet-close { background: transparent; border: 1.5px solid var(--ink); color: var(--ink); width: 30px; height: 30px; font-size: 1.2rem; cursor: pointer; }
+    .sheet-details { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px dashed var(--rule); font-family: var(--font-tech); }
+    .sheet-details .lbl { display: block; font-size: 0.52rem; color: var(--ink-muted); text-transform: uppercase; }
+    .sheet-details .val { font-size: 0.85rem; font-weight: 700; }
+    .qty-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .qty-controls { display: inline-flex; align-items: center; border: 1.5px solid var(--ink); }
+    .qty-btn { width: 34px; height: 32px; background: transparent; border: none; font-family: var(--font-tech); font-size: 1.1rem; font-weight: 700; color: var(--ink); cursor: pointer; }
+    .qty-val { min-width: 32px; text-align: center; font-family: var(--font-tech); font-size: 0.95rem; font-weight: 700; }
+    .sheet-total { font-family: var(--font-tech); font-size: 1.05rem; font-weight: 700; }
+    .buy-btn { display: flex; align-items: center; justify-content: center; width: 100%; padding: 13px 16px; background: var(--ink); color: var(--paper); text-decoration: none; font-family: var(--font-tech); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; border-radius: 2px; }
+    .sheet-note { text-align: center; font-family: var(--font-mono); font-size: 0.64rem; color: var(--ink-muted); margin-top: 10px; line-height: 1.35; }
 
-    .sheet-backdrop.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
+    .trailer-backdrop { position: fixed; inset: 0; z-index: 70; background: rgba(10, 10, 10, 0.9); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; padding: 18px; opacity: 0; pointer-events: none; transition: opacity 0.22s ease; }
+    .trailer-backdrop.open { opacity: 1; pointer-events: auto; }
+    .trailer-modal { width: 100%; max-width: 460px; background: #141413; border: 1px solid rgba(242, 239, 233, 0.22); border-radius: 6px; overflow: hidden; color: #f2efe9; }
+    .trailer-modal-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 14px 16px; border-bottom: 1px dashed rgba(242, 239, 233, 0.16); }
+    .trailer-modal-kicker { font-family: var(--font-tech); font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase; color: #ff5c56; margin-bottom: 3px; }
+    .trailer-modal-title { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 1.05rem; font-weight: 800; text-transform: uppercase; }
+    .trailer-modal-close { background: transparent; border: 1px solid rgba(242, 239, 233, 0.35); color: #f2efe9; width: 28px; height: 28px; font-size: 1.1rem; cursor: pointer; }
+    .trailer-frame-wrap { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; }
+    .trailer-frame-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .trailer-modal-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 16px; font-family: var(--font-tech); font-size: 0.62rem; color: #b5aea2; flex-wrap: wrap; }
+    .trailer-yt-link { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; background: #f2efe9; color: #161616; text-decoration: none; font-family: var(--font-tech); font-size: 0.66rem; font-weight: 700; text-transform: uppercase; border-radius: 2px; }
 
-    .sheet-card {
-      width: 100%;
-      max-width: 480px;
-      background: var(--paper);
-      color: var(--ink);
-      padding: 18px 18px 26px;
-      border-top: 3px dashed rgba(29, 28, 26, 0.35);
-      box-shadow: 0 -18px 40px rgba(0, 0, 0, 0.6);
-      transform: translateY(100%);
-      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .sheet-backdrop.open .sheet-card {
-      transform: translateY(0);
-    }
-
-    .sheet-head {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--rule);
-      margin-bottom: 12px;
-    }
-
-    .sheet-kicker {
-      font-family: var(--font-tech);
-      font-size: 0.58rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--stamp-red);
-      font-weight: 700;
-    }
-
-    .sheet-title {
-      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-      font-size: 1.2rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      margin-top: 2px;
-    }
-
-    .sheet-close {
-      background: transparent;
-      border: 1.5px solid var(--ink);
-      color: var(--ink);
-      width: 30px;
-      height: 30px;
-      font-size: 1.2rem;
-      line-height: 1;
-      cursor: pointer;
-    }
-
-    .sheet-details {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 14px;
-      padding-bottom: 12px;
-      border-bottom: 1px dashed var(--rule);
-      font-family: var(--font-tech);
-    }
-
-    .sheet-details .lbl {
-      display: block;
-      font-size: 0.52rem;
-      color: var(--ink-muted);
-      text-transform: uppercase;
-    }
-
-    .sheet-details .val {
-      font-size: 0.85rem;
-      font-weight: 700;
-    }
-
-    .qty-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-    }
-
-    .qty-controls {
-      display: inline-flex;
-      align-items: center;
-      border: 1.5px solid var(--ink);
-    }
-
-    .qty-btn {
-      width: 34px;
-      height: 32px;
-      background: transparent;
-      border: none;
-      font-family: var(--font-tech);
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: var(--ink);
-      cursor: pointer;
-    }
-
-    .qty-val {
-      min-width: 32px;
-      text-align: center;
-      font-family: var(--font-tech);
-      font-size: 0.95rem;
-      font-weight: 700;
-    }
-
-    .sheet-total {
-      font-family: var(--font-tech);
-      font-size: 1.05rem;
-      font-weight: 700;
-    }
-
-    .buy-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      padding: 13px 16px;
-      background: var(--ink);
-      color: var(--paper);
-      text-decoration: none;
-      font-family: var(--font-tech);
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      border-radius: 2px;
-    }
-
-    .sheet-note {
-      text-align: center;
-      font-family: var(--font-mono);
-      font-size: 0.64rem;
-      color: var(--ink-muted);
-      margin-top: 10px;
-      line-height: 1.35;
-    }
-
-    /* ===========================
-       MODAL REPRODUCTOR TRÁILER VOSE
-       =========================== */
-    .trailer-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 70;
-      background: rgba(10, 10, 10, 0.9);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.22s ease;
-    }
-
-    .trailer-backdrop.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .trailer-modal {
-      width: 100%;
-      max-width: 460px;
-      background: #141413;
-      border: 1px solid rgba(242, 239, 233, 0.22);
-      border-radius: 6px;
-      overflow: hidden;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
-      color: #f2efe9;
-      transform: scale(0.95);
-      transition: transform 0.22s ease;
-    }
-
-    .trailer-backdrop.open .trailer-modal {
-      transform: scale(1);
-    }
-
-    .trailer-modal-header {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 14px 16px;
-      border-bottom: 1px dashed rgba(242, 239, 233, 0.16);
-    }
-
-    .trailer-modal-kicker {
-      font-family: var(--font-tech);
-      font-size: 0.6rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: #ff5c56;
-      margin-bottom: 3px;
-    }
-
-    .trailer-modal-title {
-      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-      font-size: 1.05rem;
-      font-weight: 800;
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
-      line-height: 1.1;
-    }
-
-    .trailer-modal-close {
-      background: transparent;
-      border: 1px solid rgba(242, 239, 233, 0.35);
-      color: #f2efe9;
-      width: 28px;
-      height: 28px;
-      font-size: 1.1rem;
-      line-height: 1;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .trailer-frame-wrap {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background: #000;
-    }
-
-    .trailer-frame-wrap iframe {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
-
-    .trailer-modal-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 12px 16px;
-      font-family: var(--font-tech);
-      font-size: 0.62rem;
-      color: #b5aea2;
-      flex-wrap: wrap;
-    }
-
-    .trailer-yt-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 12px;
-      background: #f2efe9;
-      color: #161616;
-      text-decoration: none;
-      font-family: var(--font-tech);
-      font-size: 0.66rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      border-radius: 2px;
-    }
-
-    .app-footer {
-      text-align: center;
-      padding: 10px 16px 24px;
-      font-family: var(--font-tech);
-      font-size: 0.58rem;
-      color: #7d776b;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
+    .app-footer { text-align: center; padding: 10px 16px 24px; font-family: var(--font-tech); font-size: 0.58rem; color: #7d776b; letter-spacing: 0.06em; text-transform: uppercase; }
   </style>
 </head>
 <body>
   <div class="app-shell">
-    <!-- Cabecera fija -->
     <header class="topbar">
       <div class="brand-row">
         <div>
@@ -978,21 +332,15 @@
       <div class="day-strip" id="dayStrip"></div>
     </header>
 
-    <!-- Contador de películas + selector discreto -->
     <div class="meta-bar">
-      <div class="mode-tabs" role="tablist">
-        <button type="button" class="mode-tab active" data-mode="cartelera" role="tab" aria-selected="true">Cartelera</button>
-        <button type="button" class="mode-tab" data-mode="proximamente" role="tab" aria-selected="false">Próximamente</button>
-      </div>
+      <span id="metaLabel">Cartelera y taquilla</span>
       <span id="metaCount">0 películas</span>
-      <span id="metaDate" style="display:none;">Hoy</span>
     </div>
 
-    <!-- Lista de tickets -->
     <main class="movie-list" id="movieList"></main>
 
-    <footer class="app-footer">
-      Datos de prueba · Fase 1 Prototipo UI
+    <footer class="app-footer" id="appFooter">
+      Cartelera y taquilla · Cantones &amp; Marineda
     </footer>
   </div>
 
@@ -1008,18 +356,9 @@
       </div>
 
       <div class="sheet-details">
-        <div>
-          <span class="lbl">Cine</span>
-          <span class="val" id="sheetCinema">—</span>
-        </div>
-        <div>
-          <span class="lbl">Sesión</span>
-          <span class="val" id="sheetTime">—</span>
-        </div>
-        <div>
-          <span class="lbl">Sala</span>
-          <span class="val" id="sheetSala">—</span>
-        </div>
+        <div><span class="lbl">Cine</span><span class="val" id="sheetCinema">—</span></div>
+        <div><span class="lbl">Sesión</span><span class="val" id="sheetTime">—</span></div>
+        <div><span class="lbl">Sala</span><span class="val" id="sheetSala">—</span></div>
       </div>
 
       <div class="qty-row">
@@ -1034,13 +373,11 @@
       <a href="#" target="_blank" rel="noopener noreferrer" class="buy-btn" id="sheetBuyBtn">
         Ir a taquilla oficial →
       </a>
-      <p class="sheet-note">
-        El número exacto de butacas se confirma en la pasarela oficial del cine.
-      </p>
+      <p class="sheet-note">El número exacto de butacas se confirma en la pasarela oficial del cine.</p>
     </div>
   </div>
 
-  <!-- Modal reproductor de tráiler VOSE -->
+  <!-- Modal reproductor de tráiler -->
   <div class="trailer-backdrop" id="trailerBackdrop" aria-hidden="true">
     <div class="trailer-modal" role="dialog" aria-modal="true">
       <div class="trailer-modal-header">
@@ -1051,302 +388,64 @@
         <button type="button" class="trailer-modal-close" id="trailerModalClose" aria-label="Cerrar">&times;</button>
       </div>
       <div class="trailer-frame-wrap">
-        <iframe
-          id="trailerIframe"
-          src=""
-          title="Tráiler VOSE"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowfullscreen
-        ></iframe>
+        <iframe id="trailerIframe" src="" title="Tráiler VOSE" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
       </div>
       <div class="trailer-modal-footer">
         <span>Subtítulos activados si están disponibles</span>
-        <a href="#" target="_blank" rel="noopener noreferrer" class="trailer-yt-link" id="trailerYtLink">
-          Abrir en YouTube →
-        </a>
+        <a href="#" target="_blank" rel="noopener noreferrer" class="trailer-yt-link" id="trailerYtLink">Abrir en YouTube →</a>
       </div>
     </div>
   </div>
 
   <script>
     const CINEMAS = {
-      cantones: {
-        name: "Cines Cantones",
-        loc: "Centro · A Coruña",
-        price: 7.5,
-        url: "https://www.cantonescines.com/peliculas/cartelera"
-      },
-      marineda: {
-        name: "Cinesa Marineda",
-        loc: "Marineda City",
-        price: 8.9,
-        url: "https://www.cinesa.es/cines/marineda-city/"
-      }
+      cantones: { name: "Cines Cantones", loc: "Centro · A Coruña", price: 7.5, url: "https://www.cantonescines.com/peliculas/cartelera" },
+      marineda: { name: "Cinesa Marineda", loc: "Marineda City", price: 8.9, url: "https://www.cinesa.es/cines/marineda-city/" }
     };
 
     const DAYS = (() => {
       const weekDays = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
       const list = [];
-      for (let i = 0; i < 31; i++) {
-        const d = new Date(2027, 0, 1 + i); // Enero 2027
+      for (let i = 0; i < 14; i++) {
+        const d = new Date();
+        d.setDate(d.getDate() + i);
+        const yyyy = d.getFullYear();
+        const mm = String(d.getMonth() + 1).padStart(2, "0");
         const dd = String(d.getDate()).padStart(2, "0");
-        const key = `2027-01-${dd}`;
+        const key = `${yyyy}-${mm}-${dd}`;
         let label = weekDays[d.getDay()];
         if (i === 0) label = "Hoy";
         if (i === 1) label = "Mañana";
-        list.push({ key, label, num: `${dd} ENE`, dow: d.getDay() });
+        list.push({ key, label, num: `${dd}/${mm}` });
       }
       return list;
     })();
 
-    const MOVIES = [
-      {
-        id: "m1",
-        title: "Anatomía de una caída",
-        genre: "Thriller · Drama",
-        duration: "151 MIN",
-        rating: "+12",
-        rtScore: 96,
-        serial: "010127-AC-0482/1",
-        synopsis: "Sandra, una escritora alemana, vive con su marido Samuel y su hijo ciego en un chalé aislado en los Alpes franceses. Cuando Samuel aparece muerto en la nieve, la policía abre una investigación y Sandra se convierte en la principal sospechosa.",
-        trailerUrl: "https://www.youtube.com/results?search_query=Anatomy+of+a+Fall+trailer+VOSE+subtitulado+espanol",
-        trailerEmbed: "https://www.youtube.com/embed/fTrsp5BMloA?rel=0&cc_load_policy=1&cc_lang_pref=es",
-        sessions: {
-          cantones: [
-            { day: "hoy", time: "17:30", lang: "VOSE", sala: "SALA 3" },
-            { day: "hoy", time: "20:15", lang: "VOSE", sala: "SALA 3" },
-            { day: "manana", time: "19:45", lang: "VOSE", sala: "SALA 2" },
-            { day: "sab", time: "22:00", lang: "VOSE", sala: "SALA 3" }
-          ],
-          marineda: [
-            { day: "hoy", time: "18:00", lang: "ESP", sala: "SALA 6" },
-            { day: "hoy", time: "21:10", lang: "VOSE", sala: "SALA 4" },
-            { day: "dom", time: "17:45", lang: "VOSE", sala: "SALA 4" }
-          ]
-        }
-      },
-      {
-        id: "m2",
-        title: "Dune: Parte Dos",
-        genre: "Ciencia Ficción",
-        duration: "166 MIN",
-        rating: "+12",
-        rtScore: 92,
-        serial: "010127-DN-0914/3",
-        synopsis: "Paul Atreides se une a Chani y a los Fremen en un camino de venganza contra los conspiradores que destruyeron a su familia, enfrentándose a una elección entre el amor de su vida y el destino del universo conocido.",
-        trailerUrl: "https://www.youtube.com/results?search_query=Dune+Part+Two+official+trailer+VOSE",
-        trailerEmbed: "https://www.youtube.com/embed/Way9Dexny3w?rel=0&cc_load_policy=1&cc_lang_pref=es",
-        sessions: {
-          cantones: [
-            { day: "hoy", time: "19:00", lang: "ESP", sala: "SALA 1" },
-            { day: "manana", time: "21:30", lang: "VOSE", sala: "SALA 1" },
-            { day: "sab", time: "18:30", lang: "VOSE", sala: "SALA 1" }
-          ],
-          marineda: [
-            { day: "hoy", time: "16:45", lang: "ESP", sala: "SALA 1" },
-            { day: "hoy", time: "20:00", lang: "VOSE", sala: "SALA 2" },
-            { day: "hoy", time: "22:45", lang: "VOSE", sala: "SALA 2" },
-            { day: "manana", time: "20:15", lang: "VOSE", sala: "SALA 2" },
-            { day: "dom", time: "19:30", lang: "VOSE", sala: "SALA 1" }
-          ]
-        }
-      },
-      {
-        id: "m3",
-        title: "Pobres Criaturas",
-        genre: "Fantasía · Comedia",
-        duration: "141 MIN",
-        rating: "+16",
-        rtScore: 92,
-        serial: "010127-PC-0311/2",
-        synopsis: "Bella Baxter es una joven devuelta a la vida por el brillante y poco ortodoxo científico Dr. Godwin Baxter. Ansiosa por aprender y descubrir el mundo, se fuga con un abogado astuto en una vertiginosa aventura por distintos continentes.",
-        trailerUrl: "https://www.youtube.com/results?search_query=Poor+Things+trailer+VOSE+subtitulado+espanol",
-        trailerEmbed: "https://www.youtube.com/embed/RlbR5N6veqw?rel=0&cc_load_policy=1&cc_lang_pref=es",
-        sessions: {
-          cantones: [
-            { day: "hoy", time: "18:15", lang: "VOSE", sala: "SALA 4" },
-            { day: "hoy", time: "21:00", lang: "VOSE", sala: "SALA 4" },
-            { day: "sab", time: "20:30", lang: "VOSE", sala: "SALA 4" },
-            { day: "dom", time: "18:00", lang: "VOSE", sala: "SALA 4" }
-          ],
-          marineda: []
-        }
-      },
-      {
-        id: "m4",
-        title: "Del Revés 2",
-        genre: "Animación · Familia",
-        duration: "96 MIN",
-        rating: "TP",
-        rtScore: 91,
-        serial: "010127-DR-0720/4",
-        synopsis: "Riley entra en la adolescencia y la sede central de su mente sufre una repentina demolición para hacer sitio a algo totalmente inesperado: nuevas emociones lideradas por Ansiedad.",
-        trailerUrl: "https://www.youtube.com/results?search_query=Inside+Out+2+trailer+VOSE",
-        trailerEmbed: "https://www.youtube.com/embed/LEjhY15eCx0?rel=0&cc_load_policy=1&cc_lang_pref=es",
-        sessions: {
-          cantones: [
-            { day: "hoy", time: "16:30", lang: "ESP", sala: "SALA 5" },
-            { day: "hoy", time: "18:40", lang: "ESP", sala: "SALA 5" }
-          ],
-          marineda: [
-            { day: "hoy", time: "17:00", lang: "ESP", sala: "SALA 7" },
-            { day: "hoy", time: "19:15", lang: "ESP", sala: "SALA 7" },
-            { day: "sab", time: "16:00", lang: "ESP", sala: "SALA 7" }
-          ]
-        }
-      },
-      {
-        id: "m5",
-        title: "Oppenheimer",
-        genre: "Biografía · Historia",
-        duration: "180 MIN",
-        rating: "+12",
-        rtScore: 93,
-        serial: "010127-OP-0558/1",
-        synopsis: "En tiempos de guerra, el brillante físico estadounidense J. Robert Oppenheimer lidera el Proyecto Manhattan para desarrollar la bomba atómica, consciente de las irreversibles consecuencias morales e históricas de su creación.",
-        trailerUrl: "https://www.youtube.com/results?search_query=Oppenheimer+trailer+VOSE+subtitulado+espanol",
-        trailerEmbed: "https://www.youtube.com/embed/uYPbbksJxIg?rel=0&cc_load_policy=1&cc_lang_pref=es",
-        sessions: {
-          cantones: [],
-          marineda: [
-            { day: "hoy", time: "21:45", lang: "VOSE", sala: "SALA 3" },
-            { day: "manana", time: "21:00", lang: "VOSE", sala: "SALA 3" },
-            { day: "sab", time: "19:00", lang: "VOSE", sala: "SALA 3" }
-          ]
-        }
-      },
-      {
-        id: "m6",
-        title: "Vidas Pasadas",
-        genre: "Romance · Drama",
-        duration: "106 MIN",
-        rating: "+7",
-        rtScore: 95,
-        serial: "010127-VP-0205/2",
-        synopsis: "Nora y Hae Sung, dos amigos de la infancia unidos por un fuerte vínculo, se separan cuando la familia de ella emigra desde Corea del Sur. Dos décadas después se reencuentran en Nueva York durante una semana crucial.",
-        trailerUrl: "https://www.youtube.com/results?search_query=Past+Lives+trailer+VOSE+subtitulado+espanol",
-        trailerEmbed: "https://www.youtube.com/embed/kA244xewjcI?rel=0&cc_load_policy=1&cc_lang_pref=es",
-        sessions: {
-          cantones: [
-            { day: "hoy", time: "19:30", lang: "VOSE", sala: "SALA 6" },
-            { day: "manana", time: "18:15", lang: "VOSE", sala: "SALA 6" }
-          ],
-          marineda: [
-            { day: "hoy", time: "20:30", lang: "VOSE", sala: "SALA 5" },
-            { day: "dom", time: "19:00", lang: "VOSE", sala: "SALA 5" }
-          ]
-        }
-      }
-    ];
+    const FALLBACK_MOVIES = [];
 
-    const UPCOMING = [
-      {
-        id: "u1",
-        title: "Mickey 17",
-        release: "15 ENE",
-        cinemas: "Cantones · Marineda",
-        genre: "Ciencia Ficción",
-        duration: "137 MIN",
-        rating: "+16",
-        rtScore: 88,
-        serial: "EST-0115-M17",
-        synopsis: "Mickey Barnes es un 'prescindible', un empleado enviado a colonizar el mundo helado de Niflheim que es regenerado en un nuevo cuerpo con la mayoría de sus recuerdos cada vez que muere en una misión peligrosa.",
-        trailerUrl: "https://www.youtube.com/results?search_query=Mickey+17+trailer+VOSE",
-        trailerEmbed: "https://www.youtube.com/embed/osYpGSz_0i4?rel=0&cc_load_policy=1&cc_lang_pref=es"
-      },
-      {
-        id: "u2",
-        title: "The Brutalist",
-        release: "22 ENE",
-        cinemas: "Cantones (VOSE)",
-        genre: "Drama · Historia",
-        duration: "215 MIN",
-        rating: "+16",
-        rtScore: 94,
-        serial: "EST-0122-TBR",
-        synopsis: "Huyendo de la Europa de posguerra, el visionario arquitecto László Toth llega a Estados Unidos para reconstruir su vida y su carrera, hasta que un misterioso y acaudalado cliente cambia su destino para siempre.",
-        trailerUrl: "https://www.youtube.com/results?search_query=The+Brutalist+trailer+VOSE",
-        trailerEmbed: "https://www.youtube.com/embed/GdRXPAHEwSY?rel=0&cc_load_policy=1&cc_lang_pref=es"
-      },
-      {
-        id: "u3",
-        title: "Nosferatu",
-        release: "29 ENE",
-        cinemas: "Cantones · Marineda",
-        genre: "Terror · Gótico",
-        duration: "132 MIN",
-        rating: "+16",
-        rtScore: 85,
-        serial: "EST-0129-NSF",
-        synopsis: "Una historia gótica de obsesión entre una joven atormentada en la Alemania del siglo XIX y el antiguo vampiro de Transilvania que la acecha, desatando un horror indescriptible.",
-        trailerUrl: "https://www.youtube.com/results?search_query=Nosferatu+2024+trailer+VOSE",
-        trailerEmbed: "https://www.youtube.com/embed/nulvWqYUM8k?rel=0&cc_load_policy=1&cc_lang_pref=es"
-      }
-    ];
-
-    // Mapeo rápido para mantener sesiones de ejemplo a lo largo de todo el mes
-    function getSessionsForDay(sessions, dayKey) {
-      if (!sessions || !sessions.length) return [];
-      const dayObj = DAYS.find(d => d.key === dayKey);
-      if (!dayObj) return [];
-      let alias = "dom";
-      if (dayKey === "2027-01-01") alias = "hoy";
-      else if (dayKey === "2027-01-02") alias = "manana";
-      else if (dayObj.dow === 5 || dayObj.dow === 6) alias = "sab";
-      else if (dayObj.dow === 0) alias = "dom";
-      else alias = dayObj.dow % 2 === 0 ? "manana" : "hoy";
-      return sessions.filter(s => s.day === alias);
-    }
-
-    let state = {
-      mode: "cartelera",
-      day: DAYS[0].key,
-      onlyVose: true,
-      qty: 1,
-      unitPrice: 7.5
-    };
+    let MOVIES = FALLBACK_MOVIES;
+    let selectedDay = DAYS[0].key;
+    let onlyVose = true;
+    let activeBooking = null;
+    let ticketQty = 1;
 
     const dayStrip = document.getElementById("dayStrip");
-    const voseToggle = document.getElementById("voseToggle");
-    const modeTabs = document.querySelectorAll(".mode-tab");
     const movieList = document.getElementById("movieList");
     const metaCount = document.getElementById("metaCount");
-    const metaDate = document.getElementById("metaDate");
-
-    const sheetBackdrop = document.getElementById("sheetBackdrop");
-    const sheetClose = document.getElementById("sheetClose");
-    const sheetLang = document.getElementById("sheetLang");
-    const sheetMovie = document.getElementById("sheetMovie");
-    const sheetCinema = document.getElementById("sheetCinema");
-    const sheetTime = document.getElementById("sheetTime");
-    const sheetSala = document.getElementById("sheetSala");
-    const qtyMinus = document.getElementById("qtyMinus");
-    const qtyPlus = document.getElementById("qtyPlus");
-    const qtyValue = document.getElementById("qtyValue");
-    const sheetTotal = document.getElementById("sheetTotal");
-    const sheetBuyBtn = document.getElementById("sheetBuyBtn");
-
-    const trailerBackdrop = document.getElementById("trailerBackdrop");
-    const trailerModalClose = document.getElementById("trailerModalClose");
-    const trailerModalTitle = document.getElementById("trailerModalTitle");
-    const trailerIframe = document.getElementById("trailerIframe");
-    const trailerYtLink = document.getElementById("trailerYtLink");
-
-    function formatEuro(val) {
-      return val.toFixed(2).replace(".", ",") + " €";
-    }
+    const voseToggle = document.getElementById("voseToggle");
+    const appFooter = document.getElementById("appFooter");
 
     function renderDays() {
-      dayStrip.innerHTML = DAYS.map(d => `
-        <button type="button" class="day-btn ${d.key === state.day ? "active" : ""}" data-day="${d.key}">
+      dayStrip.innerHTML = DAYS.map((d) => `
+        <button type="button" class="day-btn ${d.key === selectedDay ? "active" : ""}" data-day="${d.key}">
           <span class="d-label">${d.label}</span>
           <span class="d-num">${d.num}</span>
         </button>
       `).join("");
 
-      dayStrip.querySelectorAll(".day-btn").forEach(btn => {
+      dayStrip.querySelectorAll(".day-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
-          state.day = btn.dataset.day;
+          selectedDay = btn.dataset.day;
           renderDays();
           renderMovies();
         });
@@ -1354,142 +453,53 @@
     }
 
     function renderMovies() {
-      if (state.mode === "proximamente") {
-        metaCount.textContent = `${UPCOMING.length} estrenos`;
-        metaDate.textContent = "Cantones · Marineda";
-        movieList.innerHTML = UPCOMING.map(u => `
-          <article class="ticket-card">
-            <div class="optical-mark" aria-hidden="true"></div>
-            <div class="ticket-inner">
-              <div class="ticket-head">
-                <div>
-                  <div class="ticket-kicker">${u.cinemas}</div>
-                  <h2 class="ticket-title">${u.title}</h2>
-                </div>
-                <span class="upcoming-date">${u.release}</span>
-              </div>
-
-              <div class="ticket-specs">
-                <div class="spec-col">
-                  <span class="spec-label">Género</span>
-                  <span class="spec-val">${u.genre.split("·")[0].trim()}</span>
-                </div>
-                <div class="spec-col">
-                  <span class="spec-label">Duración</span>
-                  <span class="spec-val duration-highlight">${u.duration}</span>
-                </div>
-                <div class="spec-col">
-                  <span class="spec-label">Calif.</span>
-                  <span class="spec-val">${u.rating}</span>
-                </div>
-              </div>
-
-              <div class="ticket-actions-row">
-                <button type="button" class="synopsis-toggle" data-target="syn-${u.id}" aria-expanded="false">
-                  [ + SINOPSIS ]
-                </button>
-                <button
-                  type="button"
-                  class="trailer-btn"
-                  data-title="${u.title}"
-                  data-embed="${u.trailerEmbed}"
-                  data-url="${u.trailerUrl}"
-                >
-                  ▶ TRÁILER
-                </button>
-              </div>
-
-              <div class="synopsis-drawer" id="syn-${u.id}">
-                <div class="synopsis-box">${u.synopsis}</div>
-              </div>
-
-              <div class="ticket-foot">
-                <span>NO. ${u.serial}</span>
-                ${u.rtScore != null ? `
-                <span class="rt-badge ${u.rtScore >= 60 ? "fresh" : ""}" title="Rotten Tomatoes">
-                  🍅 RT ${u.rtScore}%
-                </span>
-                ` : ""}
-                <div class="barcode" aria-hidden="true"></div>
-              </div>
-            </div>
-          </article>
-        `).join("");
-
-        movieList.querySelectorAll(".synopsis-toggle").forEach(btn => {
-          btn.addEventListener("click", () => {
-            const drawer = document.getElementById(btn.dataset.target);
-            if (!drawer) return;
-            const isOpen = drawer.classList.toggle("open");
-            btn.setAttribute("aria-expanded", String(isOpen));
-            btn.textContent = isOpen ? "[ − CERRAR ]" : "[ + SINOPSIS ]";
-          });
-        });
-
-        movieList.querySelectorAll(".trailer-btn").forEach(btn => {
-          btn.addEventListener("click", () => {
-            openTrailerModal({
-              title: btn.dataset.title,
-              embed: btn.dataset.embed,
-              url: btn.dataset.url
-            });
-          });
-        });
-        return;
-      }
-
-      const currentDayObj = DAYS.find(d => d.key === state.day);
-      metaDate.textContent = currentDayObj ? `${currentDayObj.label} · ${currentDayObj.num}` : "";
-
-      const filtered = MOVIES.map(movie => {
-        const cantones = getSessionsForDay(movie.sessions.cantones, state.day).filter(
-          s => !state.onlyVose || s.lang === "VOSE"
-        );
-        const marineda = getSessionsForDay(movie.sessions.marineda, state.day).filter(
-          s => !state.onlyVose || s.lang === "VOSE"
-        );
-        return { ...movie, filteredCantones: cantones, filteredMarineda: marineda };
-      }).filter(m => m.filteredCantones.length > 0 || m.filteredMarineda.length > 0);
+      const filtered = MOVIES.map((m) => {
+        const sessions = m.sessions || { cantones: [], marineda: [] };
+        const cantones = (sessions.cantones || []).filter((s) => (!s.day || s.day === selectedDay) && (!onlyVose || s.lang === "VOSE"));
+        const marineda = (sessions.marineda || []).filter((s) => (!s.day || s.day === selectedDay) && (!onlyVose || s.lang === "VOSE"));
+        return { ...m, _cantones: cantones, _marineda: marineda };
+      }).filter((m) => m._cantones.length > 0 || m._marineda.length > 0);
 
       metaCount.textContent = `${filtered.length} ${filtered.length === 1 ? "película" : "películas"}`;
 
-      if (filtered.length === 0) {
+      if (!filtered.length) {
         movieList.innerHTML = `
           <div class="empty-state">
-            No hay sesiones ${state.onlyVose ? "en VOSE " : ""}para este día.<br />
+            No hay sesiones para este día.<br/>
             Prueba a desactivar el filtro <strong>Solo VOSE</strong> o cambiar de fecha.
           </div>
         `;
         return;
       }
 
-      movieList.innerHTML = filtered.map(movie => {
-        const allSessions = [...movie.filteredCantones, ...movie.filteredMarineda];
-        const hasVose = allSessions.some(s => s.lang === "VOSE");
-        const firstSession = allSessions[0];
+      movieList.innerHTML = filtered.map((m) => {
+        const hasVose = [...m._cantones, ...m._marineda].some((s) => s.lang === "VOSE");
+        const rtHtml = m.rtScore != null
+          ? `<span class="rt-badge ${m.rtScore >= 60 ? "fresh" : ""}">RT ${m.rtScore}%</span>`
+          : "";
 
-        const renderCinemaBlock = (key, sessions) => {
-          if (!sessions.length) return "";
-          const info = CINEMAS[key];
+        const renderCinemaRow = (cid, list) => {
+          if (!list.length) return "";
+          const c = CINEMAS[cid];
           return `
             <div class="cinema-row">
               <div class="cinema-name">
-                <span>${info.name}</span>
-                <span class="loc">${info.loc}</span>
+                <span>${c.name}</span>
+                <span class="loc">${c.loc}</span>
               </div>
               <div class="times-grid">
-                ${sessions.map(s => `
+                ${list.map((s) => `
                   <button
                     type="button"
                     class="time-stamp ${s.lang === "VOSE" ? "is-vose" : ""}"
-                    data-movie="${movie.title}"
-                    data-cinema="${key}"
+                    data-movie="${encodeURIComponent(m.title)}"
+                    data-cinema="${cid}"
                     data-time="${s.time}"
-                    data-lang="${s.lang}"
-                    data-sala="${s.sala}"
+                    data-lang="${s.lang || "ESP"}"
+                    data-sala="${s.sala || "—"}"
                   >
                     <span class="t-hour">${s.time}</span>
-                    <span class="t-lang">${s.lang}</span>
+                    <span class="t-lang">${s.lang || "ESP"}</span>
                   </button>
                 `).join("")}
               </div>
@@ -1499,219 +509,157 @@
 
         return `
           <article class="ticket-card">
-            <div class="optical-mark" aria-hidden="true"></div>
+            <div class="optical-mark"></div>
             <div class="ticket-inner">
               <div class="ticket-head">
                 <div>
-                  <div class="ticket-kicker">Cartelera A Coruña · ${currentDayObj.num}</div>
-                  <h2 class="ticket-title">${movie.title}</h2>
+                  <div class="ticket-kicker">${m.genre || "Cine"} · ${m.rating || "TP"}</div>
+                  <h2 class="ticket-title">${m.title}</h2>
                 </div>
                 ${hasVose ? `<span class="vose-stamp">VOSE</span>` : ""}
               </div>
 
               <div class="ticket-specs">
-                <div class="spec-col">
-                  <span class="spec-label">Género</span>
-                  <span class="spec-val">${movie.genre.split("·")[0].trim()}</span>
-                </div>
-                <div class="spec-col">
-                  <span class="spec-label">Duración</span>
-                  <span class="spec-val duration-highlight">${movie.duration}</span>
-                </div>
-                <div class="spec-col">
-                  <span class="spec-label">Sala Ref.</span>
-                  <span class="spec-val">${firstSession.sala} (${movie.rating})</span>
-                </div>
+                <div class="spec-col"><span class="spec-label">Duración</span><span class="spec-val">${m.duration || "—"}</span></div>
+                <div class="spec-col"><span class="spec-label">Taquilla</span><span class="spec-val">7,50–8,90€</span></div>
+                <div class="spec-col"><span class="spec-label">Ref</span><span class="spec-val">${m.serial || "COR"}</span></div>
               </div>
 
               <div class="ticket-actions-row">
-                <button type="button" class="synopsis-toggle" data-target="syn-${movie.id}" aria-expanded="false">
-                  [ + SINOPSIS ]
-                </button>
-                <button
-                  type="button"
-                  class="trailer-btn"
-                  data-title="${movie.title}"
-                  data-embed="${movie.trailerEmbed}"
-                  data-url="${movie.trailerUrl}"
-                >
-                  ▶ TRÁILER
-                </button>
+                <button type="button" class="synopsis-toggle" aria-expanded="false" data-target="syn-${m.id}">+ Sinopsis</button>
+                <button type="button" class="trailer-btn" data-title="${encodeURIComponent(m.title)}" data-embed="${encodeURIComponent(m.trailerEmbed || "")}" data-yt="${encodeURIComponent(m.trailerUrl || "")}">▶ Tráiler</button>
               </div>
 
-              <div class="synopsis-drawer" id="syn-${movie.id}">
-                <div class="synopsis-box">${movie.synopsis}</div>
+              <div class="synopsis-drawer" id="syn-${m.id}">
+                <div class="synopsis-box">${m.synopsis || "Sinopsis pendiente de actualizar."}</div>
               </div>
 
               <div class="cinemas-container">
-                ${renderCinemaBlock("cantones", movie.filteredCantones)}
-                ${renderCinemaBlock("marineda", movie.filteredMarineda)}
+                ${renderCinemaRow("cantones", m._cantones)}
+                ${renderCinemaRow("marineda", m._marineda)}
               </div>
 
               <div class="ticket-foot">
-                <span>NO. ${movie.serial}</span>
-                <span class="rt-badge ${movie.rtScore >= 60 ? "fresh" : ""}" title="Rotten Tomatoes">
-                  🍅 RT ${movie.rtScore}%
-                </span>
-                <div class="barcode" aria-hidden="true"></div>
+                <span>${m.id.toUpperCase()}</span>
+                ${rtHtml}
+                <div class="barcode"></div>
               </div>
             </div>
           </article>
         `;
       }).join("");
 
-      movieList.querySelectorAll(".time-stamp").forEach(btn => {
-        btn.addEventListener("click", () => {
-          openSheet({
-            movie: btn.dataset.movie,
-            cinemaKey: btn.dataset.cinema,
-            time: btn.dataset.time,
-            lang: btn.dataset.lang,
-            sala: btn.dataset.sala
-          });
-        });
-      });
-
-      movieList.querySelectorAll(".synopsis-toggle").forEach(btn => {
+      movieList.querySelectorAll(".synopsis-toggle").forEach((btn) => {
         btn.addEventListener("click", () => {
           const drawer = document.getElementById(btn.dataset.target);
-          if (!drawer) return;
-          const isOpen = drawer.classList.toggle("open");
-          btn.setAttribute("aria-expanded", String(isOpen));
-          btn.textContent = isOpen ? "[ − CERRAR ]" : "[ + SINOPSIS ]";
+          const open = drawer.classList.toggle("open");
+          btn.setAttribute("aria-expanded", String(open));
+          btn.textContent = open ? "− Sinopsis" : "+ Sinopsis";
         });
       });
 
-      movieList.querySelectorAll(".trailer-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          openTrailerModal({
-            title: btn.dataset.title,
-            embed: btn.dataset.embed,
-            url: btn.dataset.url
-          });
-        });
+      movieList.querySelectorAll(".time-stamp").forEach((btn) => {
+        btn.addEventListener("click", () => openBooking({
+          movie: decodeURIComponent(btn.dataset.movie),
+          cinema: btn.dataset.cinema,
+          time: btn.dataset.time,
+          lang: btn.dataset.lang,
+          sala: btn.dataset.sala
+        }));
+      });
+
+      movieList.querySelectorAll(".trailer-btn").forEach((btn) => {
+        btn.addEventListener("click", () => openTrailer(
+          decodeURIComponent(btn.dataset.title),
+          decodeURIComponent(btn.dataset.embed),
+          decodeURIComponent(btn.dataset.yt)
+        ));
       });
     }
 
-    function openSheet({ movie, cinemaKey, time, lang, sala }) {
-      const info = CINEMAS[cinemaKey];
-      state.qty = 1;
-      state.unitPrice = info.price;
+    // Taquilla bottom sheet
+    const sheetBackdrop = document.getElementById("sheetBackdrop");
+    const qtyValue = document.getElementById("qtyValue");
+    const sheetTotal = document.getElementById("sheetTotal");
 
-      sheetLang.textContent = lang === "VOSE" ? "● SESIÓN VOSE" : "SESIÓN DOBLADA (ESP)";
-      sheetMovie.textContent = movie;
-      sheetCinema.textContent = info.name.replace("Cines ", "").replace("Cinesa ", "");
-      sheetTime.textContent = time;
-      sheetSala.textContent = sala;
-      sheetBuyBtn.href = info.url;
-      updateQtyUI();
+    function updateBookingUI() {
+      if (!activeBooking) return;
+      const c = CINEMAS[activeBooking.cinema];
+      document.getElementById("sheetLang").textContent = activeBooking.lang;
+      document.getElementById("sheetMovie").textContent = activeBooking.movie;
+      document.getElementById("sheetCinema").textContent = c.name;
+      document.getElementById("sheetTime").textContent = activeBooking.time;
+      document.getElementById("sheetSala").textContent = activeBooking.sala;
+      document.getElementById("sheetBuyBtn").href = c.url;
+      qtyValue.textContent = String(ticketQty);
+      sheetTotal.textContent = `${(c.price * ticketQty).toFixed(2).replace(".", ",")} €`;
+    }
 
+    function openBooking(info) {
+      activeBooking = info;
+      ticketQty = 1;
+      updateBookingUI();
       sheetBackdrop.classList.add("open");
       sheetBackdrop.setAttribute("aria-hidden", "false");
     }
 
-    function closeSheet() {
+    function closeBooking() {
       sheetBackdrop.classList.remove("open");
       sheetBackdrop.setAttribute("aria-hidden", "true");
     }
 
-    function updateQtyUI() {
-      qtyValue.textContent = state.qty;
-      sheetTotal.textContent = formatEuro(state.qty * state.unitPrice);
-    }
+    document.getElementById("sheetClose").addEventListener("click", closeBooking);
+    sheetBackdrop.addEventListener("click", (e) => { if (e.target === sheetBackdrop) closeBooking(); });
+    document.getElementById("qtyMinus").addEventListener("click", () => { if (ticketQty > 1) { ticketQty--; updateBookingUI(); } });
+    document.getElementById("qtyPlus").addEventListener("click", () => { if (ticketQty < 10) { ticketQty++; updateBookingUI(); } });
 
-    function openTrailerModal({ title, embed, url }) {
-      trailerModalTitle.textContent = title;
-      trailerIframe.src = embed;
-      trailerYtLink.href = url;
+    // Modal tráiler
+    const trailerBackdrop = document.getElementById("trailerBackdrop");
+    const trailerIframe = document.getElementById("trailerIframe");
+
+    function openTrailer(title, embed, ytUrl) {
+      document.getElementById("trailerModalTitle").textContent = title;
+      const fallbackYt = ytUrl || `https://www.youtube.com/results?search_query=${encodeURIComponent(title + " trailer VOSE")}`;
+      document.getElementById("trailerYtLink").href = fallbackYt;
+      trailerIframe.src = embed || "";
       trailerBackdrop.classList.add("open");
       trailerBackdrop.setAttribute("aria-hidden", "false");
     }
 
-    function closeTrailerModal() {
+    function closeTrailer() {
       trailerBackdrop.classList.remove("open");
       trailerBackdrop.setAttribute("aria-hidden", "true");
       trailerIframe.src = "";
     }
 
+    document.getElementById("trailerModalClose").addEventListener("click", closeTrailer);
+    trailerBackdrop.addEventListener("click", (e) => { if (e.target === trailerBackdrop) closeTrailer(); });
+
     voseToggle.addEventListener("click", () => {
-      state.onlyVose = !state.onlyVose;
-      voseToggle.classList.toggle("active", state.onlyVose);
-      voseToggle.setAttribute("aria-pressed", String(state.onlyVose));
+      onlyVose = !onlyVose;
+      voseToggle.classList.toggle("active", onlyVose);
+      voseToggle.setAttribute("aria-pressed", String(onlyVose));
       renderMovies();
     });
 
-    modeTabs.forEach(tab => {
-      tab.addEventListener("click", () => {
-        state.mode = tab.dataset.mode;
-        modeTabs.forEach(t => {
-          const isActive = t === tab;
-          t.classList.toggle("active", isActive);
-          t.setAttribute("aria-selected", String(isActive));
-        });
-        dayStrip.classList.toggle("hidden", state.mode === "proximamente");
-        voseToggle.style.visibility = state.mode === "proximamente" ? "hidden" : "visible";
-        renderMovies();
-      });
-    });
-
-    qtyMinus.addEventListener("click", () => {
-      if (state.qty > 1) {
-        state.qty -= 1;
-        updateQtyUI();
-      }
-    });
-
-    qtyPlus.addEventListener("click", () => {
-      if (state.qty < 10) {
-        state.qty += 1;
-        updateQtyUI();
-      }
-    });
-
-    sheetClose.addEventListener("click", closeSheet);
-    sheetBackdrop.addEventListener("click", (e) => {
-      if (e.target === sheetBackdrop) closeSheet();
-    });
-
-    trailerModalClose.addEventListener("click", closeTrailerModal);
-    trailerBackdrop.addEventListener("click", (e) => {
-      if (e.target === trailerBackdrop) closeTrailerModal();
-    });
-
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") {
-        closeSheet();
-        closeTrailerModal();
-      }
-    });
-
-    renderDays();
-    renderMovies();
-
-    // Fase 2: si existe cartelera.json (generado por el scraper), sustituye los datos de ejemplo
-    (async function loadLiveCartelera() {
+    async function loadCartelera() {
       try {
-        const res = await fetch("./cartelera.json", { cache: "no-store" });
-        if (!res.ok) return;
+        const res = await fetch(`./cartelera.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
         const data = await res.json();
-        if (Array.isArray(data.movies) && data.movies.length > 0) {
-          MOVIES.length = 0;
-          MOVIES.push(...data.movies);
+        if (Array.isArray(data.movies)) MOVIES = data.movies;
+        if (data.updatedAt) {
+          const dtObj = new Date(data.updatedAt);
+          appFooter.textContent = `Actualizado · ${dtObj.toLocaleString("es-ES")}`;
         }
-        if (Array.isArray(data.upcoming) && data.upcoming.length > 0) {
-          UPCOMING.length = 0;
-          UPCOMING.push(...data.upcoming);
-        }
-        const footer = document.querySelector(".app-footer");
-        if (footer && data.updatedAt) {
-          footer.textContent = `Actualizado · ${new Date(data.updatedAt).toLocaleString("es-ES")}`;
-        }
-        renderMovies();
       } catch (_) {
-        // En vista previa local sin cartelera.json se mantienen los datos de ejemplo
+        MOVIES = FALLBACK_MOVIES;
       }
-    })();
+      renderDays();
+      renderMovies();
+    }
+
+    loadCartelera();
   </script>
 </body>
 </html>
