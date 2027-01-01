@@ -1,38 +1,37 @@
 name: Actualizar Cartelera Cine Coruña
 
 on:
-schedule:
-- cron: "0 7 * * *"
-- cron: "0 15 * * *"
-workflow_dispatch:
+  schedule:
+    - cron: "0 7 * * *"
+    - cron: "0 15 * * *"
+  workflow_dispatch:
 
 permissions:
-contents: write
+  contents: write
 
 jobs:
-scrape:
-runs-on: ubuntu-latest
-steps:
-- name: Checkout repo
-uses: actions/checkout@v4
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
 
-  - name: Setup Python
-    uses: actions/setup-python@v5
-    with:
-      python-version: "3.12"
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
 
-  - name: Ejecutar scraper
-    env:
-      TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
-      OMDB_API_KEY: ${{ secrets.OMDB_API_KEY }}
-    run: python scraper_cine_coruna.py
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install requests beautifulsoup4
 
-  - name: Commit si hay cambios
-    run: |
-      git config user.name "github-actions[bot]"
-      git config user.email "github-actions[bot]@users.noreply.github.com"
-      git add cartelera.json
-      if ! git diff --staged --quiet; then
-        git commit -m "chore: actualizar cartelera.json"
-        git push
-      fi
+      - name: Run scraper
+        run: python scraper_cine_coruna.py
+
+      - name: Commit and push cartelera.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add cartelera.json
+          git diff --staged --quiet || (git commit -m "Update cartelera.json" && git push)
