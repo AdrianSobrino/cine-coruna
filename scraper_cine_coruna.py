@@ -332,6 +332,8 @@ def main() -> None:
         json.dump(data, f, ensure_ascii=False, indent=2)
     print(f"Generado cartelera.json: {len(data['movies'])} películas.")
 
-
-if __name__ == "__main__":
-    main()
+    raw = http_get_text(CANTONES_CARTELERA_URL) or ""
+    print(f"[DEBUG] Largo HTML Cantones: {len(raw)}")
+    hits = re.findall(r".{0,40}\b(?:1[1-9]|2[0-3]):[0-5]\d\b.{0,40}", raw)
+    for h in hits[:8]:
+        print(f"[DEBUG] {h!r}")
