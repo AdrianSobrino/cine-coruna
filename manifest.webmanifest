@@ -1,0 +1,10 @@
+{
+"name": "Cine Coruña",
+"short_name": "Cine Coruña",
+"description": "Cartelera unificada en VOSE de Cines Cantones y Cinesa Marineda.",
+"start_url": "./",
+"display": "standalone",
+"background_color": "#0f0f0e",
+"theme_color": "#0f0f0e",
+"icons": []
+}
