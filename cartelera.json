@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T23:23:59.874569+00:00",
+  "updatedAt": "2027-01-01T23:27:52.849815+00:00",
   "movies": [
     {
       "id": "m1",
@@ -29,7 +29,14 @@
       "trailerUrl": "https://www.youtube.com/results?search_query=Vuela%20con%20ellas%20trailer%20VOSE",
       "trailerEmbed": "",
       "sessions": {
-        "cantones": [],
+        "cantones": [
+          {
+            "day": "2027-01-11",
+            "time": "17:30",
+            "lang": "ESP",
+            "sala": "—"
+          }
+        ],
         "marineda": []
       }
     },
@@ -45,7 +52,14 @@
       "trailerUrl": "https://www.youtube.com/results?search_query=Hoxe%20e%20o%20resto%20do%20mundo%20trailer%20VOSE",
       "trailerEmbed": "",
       "sessions": {
-        "cantones": [],
+        "cantones": [
+          {
+            "day": "2027-01-14",
+            "time": "19:30",
+            "lang": "ESP",
+            "sala": "—"
+          }
+        ],
         "marineda": []
       }
     },
@@ -61,7 +75,116 @@
       "trailerUrl": "https://www.youtube.com/results?search_query=Angry%20Birds%203%3A%20La%20pel%C3%ADcula%20trailer%20VOSE",
       "trailerEmbed": "",
       "sessions": {
-        "cantones": [],
+        "cantones": [
+          {
+            "day": "2027-01-02",
+            "time": "16:00",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-02",
+            "time": "17:00",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-02",
+            "time": "18:15",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-03",
+            "time": "16:00",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-03",
+            "time": "17:00",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-03",
+            "time": "18:15",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-04",
+            "time": "16:00",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-04",
+            "time": "17:00",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-04",
+            "time": "18:15",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-05",
+            "time": "16:00",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-05",
+            "time": "17:00",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-05",
+            "time": "18:15",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-06",
+            "time": "16:00",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-06",
+            "time": "17:00",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-06",
+            "time": "18:15",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-07",
+            "time": "16:00",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-07",
+            "time": "17:00",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-07",
+            "time": "18:15",
+            "lang": "ESP",
+            "sala": "—"
+          }
+        ],
         "marineda": []
       }
     },
@@ -77,7 +200,44 @@
       "trailerUrl": "https://www.youtube.com/results?search_query=COBARDE%20trailer%20VOSE",
       "trailerEmbed": "",
       "sessions": {
-        "cantones": [],
+        "cantones": [
+          {
+            "day": "2027-01-02",
+            "time": "21:15",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-03",
+            "time": "21:15",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-04",
+            "time": "21:15",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-05",
+            "time": "21:15",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-06",
+            "time": "21:15",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-07",
+            "time": "21:15",
+            "lang": "ESP",
+            "sala": "—"
+          }
+        ],
         "marineda": []
       }
     },
@@ -93,7 +253,80 @@
       "trailerUrl": "https://www.youtube.com/results?search_query=Ink.%20El%20esc%C3%A1ndalo%20es%20noticia%20trailer%20VOSE",
       "trailerEmbed": "",
       "sessions": {
-        "cantones": [],
+        "cantones": [
+          {
+            "day": "2027-01-02",
+            "time": "19:00",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-02",
+            "time": "22:15",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-03",
+            "time": "19:00",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-03",
+            "time": "22:15",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-04",
+            "time": "19:00",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-04",
+            "time": "22:15",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-05",
+            "time": "19:00",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-05",
+            "time": "22:15",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-06",
+            "time": "19:00",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-06",
+            "time": "22:15",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-07",
+            "time": "19:00",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-07",
+            "time": "22:15",
+            "lang": "ESP",
+            "sala": "—"
+          }
+        ],
         "marineda": []
       }
     },
@@ -109,7 +342,116 @@
       "trailerUrl": "https://www.youtube.com/results?search_query=Perfectos%20conocidos%20trailer%20VOSE",
       "trailerEmbed": "",
       "sessions": {
-        "cantones": [],
+        "cantones": [
+          {
+            "day": "2027-01-02",
+            "time": "17:45",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-02",
+            "time": "20:15",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-02",
+            "time": "22:45",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-03",
+            "time": "17:45",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-03",
+            "time": "20:15",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-03",
+            "time": "22:45",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-04",
+            "time": "17:45",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-04",
+            "time": "20:15",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-04",
+            "time": "22:45",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-05",
+            "time": "17:45",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-05",
+            "time": "20:15",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-05",
+            "time": "22:45",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-06",
+            "time": "17:45",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-06",
+            "time": "20:15",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-06",
+            "time": "22:45",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-07",
+            "time": "17:45",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-07",
+            "time": "20:15",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-07",
+            "time": "22:45",
+            "lang": "ESP",
+            "sala": "—"
+          }
+        ],
         "marineda": []
       }
     },
@@ -125,7 +467,80 @@
       "trailerUrl": "https://www.youtube.com/results?search_query=VAYA%20TROPA%20trailer%20VOSE",
       "trailerEmbed": "",
       "sessions": {
-        "cantones": [],
+        "cantones": [
+          {
+            "day": "2027-01-02",
+            "time": "16:00",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-02",
+            "time": "17:30",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-03",
+            "time": "16:00",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-03",
+            "time": "17:30",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-04",
+            "time": "16:00",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-04",
+            "time": "17:30",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-05",
+            "time": "16:00",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-05",
+            "time": "17:30",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-06",
+            "time": "16:00",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-06",
+            "time": "17:30",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-07",
+            "time": "16:00",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-07",
+            "time": "17:30",
+            "lang": "ESP",
+            "sala": "—"
+          }
+        ],
         "marineda": []
       }
     },
@@ -141,7 +556,44 @@
       "trailerUrl": "https://www.youtube.com/results?search_query=%C2%B4DEPOR%20VOA%C2%B4%20trailer%20VOSE",
       "trailerEmbed": "",
       "sessions": {
-        "cantones": [],
+        "cantones": [
+          {
+            "day": "2027-01-02",
+            "time": "16:00",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-03",
+            "time": "16:00",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-04",
+            "time": "16:00",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-05",
+            "time": "16:00",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-06",
+            "time": "16:00",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-07",
+            "time": "16:00",
+            "lang": "ESP",
+            "sala": "—"
+          }
+        ],
         "marineda": []
       }
     },
@@ -157,7 +609,80 @@
       "trailerUrl": "https://www.youtube.com/results?search_query=Jumanji%3A%20Mundo%20abierto%20trailer%20VOSE",
       "trailerEmbed": "",
       "sessions": {
-        "cantones": [],
+        "cantones": [
+          {
+            "day": "2027-01-02",
+            "time": "17:45",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-02",
+            "time": "20:00",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-03",
+            "time": "17:45",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-03",
+            "time": "20:00",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-04",
+            "time": "17:45",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-04",
+            "time": "20:00",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-05",
+            "time": "17:45",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-05",
+            "time": "20:00",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-06",
+            "time": "17:45",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-06",
+            "time": "20:00",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-07",
+            "time": "17:45",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-07",
+            "time": "20:00",
+            "lang": "ESP",
+            "sala": "—"
+          }
+        ],
         "marineda": []
       }
     },
@@ -173,7 +698,44 @@
       "trailerUrl": "https://www.youtube.com/results?search_query=Puedes%20verlo%20todo%20trailer%20VOSE",
       "trailerEmbed": "",
       "sessions": {
-        "cantones": [],
+        "cantones": [
+          {
+            "day": "2027-01-02",
+            "time": "19:30",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-03",
+            "time": "19:30",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-04",
+            "time": "19:30",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-05",
+            "time": "19:30",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-06",
+            "time": "19:30",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-07",
+            "time": "19:30",
+            "lang": "ESP",
+            "sala": "—"
+          }
+        ],
         "marineda": []
       }
     },
@@ -189,7 +751,116 @@
       "trailerUrl": "https://www.youtube.com/results?search_query=Vengadores%3A%20Doomsday%20trailer%20VOSE",
       "trailerEmbed": "",
       "sessions": {
-        "cantones": [],
+        "cantones": [
+          {
+            "day": "2027-01-02",
+            "time": "17:00",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-02",
+            "time": "19:45",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-02",
+            "time": "22:30",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-03",
+            "time": "17:00",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-03",
+            "time": "19:45",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-03",
+            "time": "22:30",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-04",
+            "time": "17:00",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-04",
+            "time": "19:45",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-04",
+            "time": "22:30",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-05",
+            "time": "17:00",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-05",
+            "time": "19:45",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-05",
+            "time": "22:30",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-06",
+            "time": "17:00",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-06",
+            "time": "19:45",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-06",
+            "time": "22:30",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-07",
+            "time": "17:00",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-07",
+            "time": "19:45",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-07",
+            "time": "22:30",
+            "lang": "ESP",
+            "sala": "—"
+          }
+        ],
         "marineda": []
       }
     },
@@ -205,7 +876,116 @@
       "trailerUrl": "https://www.youtube.com/results?search_query=DUNE%3A%20Parte%20Tres%20trailer%20VOSE",
       "trailerEmbed": "",
       "sessions": {
-        "cantones": [],
+        "cantones": [
+          {
+            "day": "2027-01-02",
+            "time": "17:00",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-02",
+            "time": "19:45",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-02",
+            "time": "20:30",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-03",
+            "time": "17:00",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-03",
+            "time": "19:45",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-03",
+            "time": "20:30",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-04",
+            "time": "17:00",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-04",
+            "time": "19:45",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-04",
+            "time": "20:30",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-05",
+            "time": "17:00",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-05",
+            "time": "19:45",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-05",
+            "time": "20:30",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-06",
+            "time": "17:00",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-06",
+            "time": "19:45",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-06",
+            "time": "20:30",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-07",
+            "time": "17:00",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-07",
+            "time": "19:45",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-07",
+            "time": "20:30",
+            "lang": "ESP",
+            "sala": "—"
+          }
+        ],
         "marineda": []
       }
     },
@@ -221,7 +1001,44 @@
       "trailerUrl": "https://www.youtube.com/results?search_query=Hechizo%3A%20Bienvenidos%20a%20Hexe%20trailer%20VOSE",
       "trailerEmbed": "",
       "sessions": {
-        "cantones": [],
+        "cantones": [
+          {
+            "day": "2027-01-02",
+            "time": "15:45",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-03",
+            "time": "15:45",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-04",
+            "time": "15:45",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-05",
+            "time": "15:45",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-06",
+            "time": "15:45",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-07",
+            "time": "15:45",
+            "lang": "ESP",
+            "sala": "—"
+          }
+        ],
         "marineda": []
       }
     },
@@ -237,7 +1054,44 @@
       "trailerUrl": "https://www.youtube.com/results?search_query=La%20bola%20negra%20trailer%20VOSE",
       "trailerEmbed": "",
       "sessions": {
-        "cantones": [],
+        "cantones": [
+          {
+            "day": "2027-01-02",
+            "time": "22:30",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-03",
+            "time": "22:30",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-04",
+            "time": "22:30",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-05",
+            "time": "22:30",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-06",
+            "time": "22:30",
+            "lang": "ESP",
+            "sala": "—"
+          },
+          {
+            "day": "2027-01-07",
+            "time": "22:30",
+            "lang": "ESP",
+            "sala": "—"
+          }
+        ],
         "marineda": []
       }
     }
