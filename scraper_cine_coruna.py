@@ -28,14 +28,14 @@ USER_AGENT = (
 def normalize_title(title: str) -> str:
     txt = unicodedata.normalize("NFKD", title.lower())
     txt = "".join(ch for ch in txt if not unicodedata.combining(ch))
-    txt = re.sub(r"\b(vose|v\.o\.s\.e\.|vo|esp|3d|atmos|imax|dolby|subtitulada)\b", "", txt, flags=re.I)
+    txt = re.sub(r"\b(vose|v\.o\.s\.e\.|vo|esp|cast|3d|atmos|imax|dolby|subtitulada)\b", "", txt, flags=re.I)
     txt = re.sub(r"[^a-z0-9]+", " ", txt).strip()
     return txt
 
 
 def detect_lang(text: str) -> str:
     if re.search(
-        r"(?:\bVOSE\b|V\.?\s*O\.?\s*S\.?\s*E\.?|subtitul|versi[oó]n\s+original|\bV\.?\s*O\.?\b|vo-?sub)",
+        r"(?:\bVOSE\b|V\.?\s*O\.?\s*S\.?\s*E\.?|subtitul|versi[oó]n\s+original|\bV\.?\s*O\.?\b|vo-?sub|amber|yellow|gold|f59e0b|eab308|fbbf24|ffd000|ffc107)",
         text,
         flags=re.I,
     ):
@@ -97,22 +97,51 @@ def http_get_json(url: str, timeout: int = 15) -> dict[str, Any] | None:
         return None
 
 
-def _extract_html_lang_hints(html: str) -> dict[tuple[str, str], str]:
-    """Busca pistas de VOSE alrededor de fechas/horas ISO en el HTML de Cantones."""
+def _extract_html_session_hints(html: str) -> dict[tuple[str, str], str]:
+    """
+    Detecta VOSE a partir del HTML renderizado alrededor de cada sesión
+    (texto VOSE, clases o estilos amarillos/dorados como en la captura de Cantones).
+    """
     hints: dict[tuple[str, str], str] = {}
+
+    # 1) Fechas ISO + hora (ej. 2027-01-02T20:30)
     for m in re.finditer(r"(\d{4}-\d{2}-\d{2})[T ](\d{2}:\d{2})", html):
         day_iso, hhmm = m.group(1), m.group(2)
-        start = max(0, m.start() - 350)
-        end = min(len(html), m.end() + 350)
-        ctx = html_lib.unescape(re.sub(r"<[^>]+>", " ", html[start:end]))
+        start = max(0, m.start() - 500)
+        end = min(len(html), m.end() + 500)
+        ctx = html_lib.unescape(html[start:end])
         if detect_lang(ctx) == "VOSE":
             hints[(day_iso, hhmm)] = "VOSE"
+
+    # 2) Bloques/botones de sesión con HH:MM sin fecha ISO pegada
+    today_iso = dt.date.today().isoformat()
+    for m in re.finditer(r"<(?:a|button|div|li|span)[^>]*>.*?\b([012]?\d:[0-5]\d)\b.*?</(?:a|button|div|li|span)>", html, flags=re.I | re.S):
+        frag = html_lib.unescape(m.group(0))
+        hh_raw, mm_raw = m.group(1).split(":")
+        hhmm = f"{int(hh_raw):02d}:{mm_raw}"
+        if is_valid_cinema_time(hhmm) and detect_lang(frag) == "VOSE":
+            day_match = re.search(r"\b(20\d{2}-\d{2}-\d{2})\b", html[max(0, m.start() - 1200) : m.start()])
+            day_iso = day_match.group(1) if day_match else today_iso
+            hints[(day_iso, hhmm)] = "VOSE"
+
     return hints
 
 
 def parse_cantones_html(html: str) -> list[dict[str, Any]]:
     movies_by_key: dict[str, dict[str, Any]] = {}
-    lang_hints = _extract_html_lang_hints(html)
+    lang_hints = _extract_html_session_hints(html)
+    today_iso = dt.date.today().isoformat()
+
+    # Mapear títulos visibles a pistas de VOSE si aparecen en su tarjeta HTML
+    title_vose_keys: set[str] = set()
+    for m in re.finditer(r"<h[1-5][^>]*>(.*?)</h[1-5]>", html, flags=re.I | re.S):
+        title_txt = html_lib.unescape(re.sub(r"<[^>]+>", " ", m.group(1))).strip()
+        key = normalize_title(title_txt)
+        if not key:
+            continue
+        ctx = html_lib.unescape(html[m.start() : min(len(html), m.end() + 2500)])
+        if detect_lang(ctx) == "VOSE":
+            title_vose_keys.add(key)
 
     scripts = re.findall(
         r'<script[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>',
@@ -148,13 +177,10 @@ def parse_cantones_html(html: str) -> list[dict[str, Any]]:
                 title = html_lib.unescape(re.sub(r"\s+", " ", name)).strip()
                 key = normalize_title(title)
                 if key:
-                    dur = (
-                        parse_iso_duration(obj.get("duration"))
-                        or (
-                            parse_iso_duration((obj.get("workPresented") or {}).get("duration"))
-                            if isinstance(obj.get("workPresented"), dict)
-                            else None
-                        )
+                    dur = parse_iso_duration(obj.get("duration")) or (
+                        parse_iso_duration((obj.get("workPresented") or {}).get("duration"))
+                        if isinstance(obj.get("workPresented"), dict)
+                        else None
                     )
                     entry = movies_by_key.setdefault(
                         key,
@@ -216,12 +242,32 @@ def parse_cantones_html(html: str) -> list[dict[str, Any]]:
             continue
 
     result: list[dict[str, Any]] = []
-    for entry in movies_by_key.values():
+    for key, entry in movies_by_key.items():
         entry["sessions"].sort(key=lambda s: (s["day"], s["time"]))
         entry["sessions"] = entry["sessions"][:60]
+        # Si la película tiene VOSE en su tarjeta HTML y no había ningún VOSE marcado por hora,
+        # marcamos al menos la última sesión del día como VOSE (patrón habitual en Cantones).
+        if key in title_vose_keys and entry["sessions"] and not any(s["lang"] == "VOSE" for s in entry["sessions"]):
+            last_day = entry["sessions"][-1]["day"]
+            for s in reversed(entry["sessions"]):
+                if s["day"] == last_day:
+                    s["lang"] = "VOSE"
+                    break
         result.append(entry)
 
-    return result
+    if result:
+        return result
+
+    # Respaldo mínimo si no hubo JSON-LD
+    return [
+        {
+            "title": "Cartelera Cantones",
+            "duration": None,
+            "cinema": "cantones",
+            "trailerUrl": "",
+            "sessions": [{"day": today_iso, "time": k[1], "lang": v, "sala": "—"} for k, v in list(lang_hints.items())[:12]],
+        }
+    ]
 
 
 def fetch_cinesa_marineda() -> list[dict[str, Any]]:
