@@ -239,7 +239,7 @@
 
     .ticket-specs {
       display: grid;
-      grid-template-columns: 1.2fr 0.9fr 1fr;
+      grid-template-columns: 1fr 1fr;
       gap: 8px;
       padding-bottom: 10px;
       margin-bottom: 10px;
@@ -270,6 +270,20 @@
     .time-stamp .t-hour { font-family: var(--font-tech); font-size: 0.84rem; font-weight: 700; line-height: 1.1; }
     .time-stamp .t-lang { font-family: var(--font-tech); font-size: 0.5rem; letter-spacing: 0.08em; text-transform: uppercase; margin-top: 2px; font-weight: 700; }
     .time-stamp.is-vose { border-color: #FF5F1F; background: rgba(255, 95, 31, 0.16); color: #FF5F1F; }
+
+    .cinema-fallback-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 9px;
+      border: 1px dashed var(--rule);
+      color: var(--ink-muted);
+      text-decoration: none;
+      font-family: var(--font-tech);
+      font-size: 0.58rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
 
     .ticket-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 8px; border-top: 1px solid var(--rule); font-family: var(--font-tech); font-size: 0.54rem; color: var(--ink-muted); letter-spacing: 0.06em; }
     .rt-badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 6px; border: 1.5px solid var(--ink); background: rgba(29, 28, 26, 0.06); color: var(--ink); font-family: var(--font-tech); font-size: 0.56rem; font-weight: 700; }
@@ -479,8 +493,21 @@
           : "";
 
         const renderCinemaRow = (cid, list) => {
-          if (!list.length) return "";
           const c = CINEMAS[cid];
+          if (!list.length) {
+            if (cid !== "marineda") return "";
+            return `
+              <div class="cinema-row">
+                <div class="cinema-name">
+                  <span>${c.name}</span>
+                  <span class="loc">${c.loc}</span>
+                </div>
+                <a href="${c.url}" target="_blank" rel="noopener noreferrer" class="cinema-fallback-link">
+                  Horarios bloqueados en origen · Ver taquilla oficial →
+                </a>
+              </div>
+            `;
+          }
           return `
             <div class="cinema-row">
               <div class="cinema-name">
@@ -521,7 +548,6 @@
 
               <div class="ticket-specs">
                 <div class="spec-col"><span class="spec-label">Duración</span><span class="spec-val">${m.duration || "—"}</span></div>
-                <div class="spec-col"><span class="spec-label">Taquilla</span><span class="spec-val">7,50–8,90€</span></div>
                 <div class="spec-col"><span class="spec-label">Ref</span><span class="spec-val">${m.serial || "COR"}</span></div>
               </div>
 
@@ -577,7 +603,6 @@
       });
     }
 
-    // Taquilla bottom sheet
     const sheetBackdrop = document.getElementById("sheetBackdrop");
     const qtyValue = document.getElementById("qtyValue");
     const sheetTotal = document.getElementById("sheetTotal");
@@ -613,7 +638,6 @@
     document.getElementById("qtyMinus").addEventListener("click", () => { if (ticketQty > 1) { ticketQty--; updateBookingUI(); } });
     document.getElementById("qtyPlus").addEventListener("click", () => { if (ticketQty < 10) { ticketQty++; updateBookingUI(); } });
 
-    // Modal tráiler
     const trailerBackdrop = document.getElementById("trailerBackdrop");
     const trailerIframe = document.getElementById("trailerIframe");
 
