@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2027-01-01T23:27:52.849815+00:00",
+  "updatedAt": "2027-01-01T23:49:22.370077+00:00",
   "movies": [
     {
       "id": "m1",
       "title": "AS AUGAS (V.O)",
       "genre": "Cine",
-      "duration": "—",
+      "duration": "102 MIN",
       "rating": "TP",
       "rtScore": null,
       "serial": "COR-0001",
@@ -21,7 +21,7 @@
       "id": "m2",
       "title": "Vuela con ellas",
       "genre": "Cine",
-      "duration": "—",
+      "duration": "72 MIN",
       "rating": "TP",
       "rtScore": null,
       "serial": "COR-0002",
@@ -33,7 +33,7 @@
           {
             "day": "2027-01-11",
             "time": "17:30",
-            "lang": "ESP",
+            "lang": "VOSE",
             "sala": "—"
           }
         ],
@@ -44,7 +44,7 @@
       "id": "m3",
       "title": "Hoxe e o resto do mundo",
       "genre": "Cine",
-      "duration": "—",
+      "duration": "94 MIN",
       "rating": "TP",
       "rtScore": null,
       "serial": "COR-0003",
@@ -67,7 +67,7 @@
       "id": "m4",
       "title": "Angry Birds 3: La película",
       "genre": "Cine",
-      "duration": "—",
+      "duration": "97 MIN",
       "rating": "TP",
       "rtScore": null,
       "serial": "COR-0004",
@@ -192,7 +192,7 @@
       "id": "m5",
       "title": "COBARDE",
       "genre": "Cine",
-      "duration": "—",
+      "duration": "120 MIN",
       "rating": "TP",
       "rtScore": null,
       "serial": "COR-0005",
@@ -234,7 +234,7 @@
           {
             "day": "2027-01-07",
             "time": "21:15",
-            "lang": "ESP",
+            "lang": "VOSE",
             "sala": "—"
           }
         ],
@@ -245,7 +245,7 @@
       "id": "m6",
       "title": "Ink. El escándalo es noticia",
       "genre": "Cine",
-      "duration": "—",
+      "duration": "116 MIN",
       "rating": "TP",
       "rtScore": null,
       "serial": "COR-0006",
@@ -323,7 +323,7 @@
           {
             "day": "2027-01-07",
             "time": "22:15",
-            "lang": "ESP",
+            "lang": "VOSE",
             "sala": "—"
           }
         ],
@@ -334,7 +334,7 @@
       "id": "m7",
       "title": "Perfectos conocidos",
       "genre": "Cine",
-      "duration": "—",
+      "duration": "112 MIN",
       "rating": "TP",
       "rtScore": null,
       "serial": "COR-0007",
@@ -459,7 +459,7 @@
       "id": "m8",
       "title": "VAYA TROPA",
       "genre": "Cine",
-      "duration": "—",
+      "duration": "93 MIN",
       "rating": "TP",
       "rtScore": null,
       "serial": "COR-0008",
@@ -548,7 +548,7 @@
       "id": "m9",
       "title": "´DEPOR VOA´",
       "genre": "Cine",
-      "duration": "—",
+      "duration": "70 MIN",
       "rating": "TP",
       "rtScore": null,
       "serial": "COR-0009",
@@ -690,7 +690,7 @@
       "id": "m11",
       "title": "Puedes verlo todo",
       "genre": "Cine",
-      "duration": "—",
+      "duration": "174 MIN",
       "rating": "TP",
       "rtScore": null,
       "serial": "COR-0011",
@@ -732,7 +732,7 @@
           {
             "day": "2027-01-07",
             "time": "19:30",
-            "lang": "ESP",
+            "lang": "VOSE",
             "sala": "—"
           }
         ],
@@ -743,7 +743,7 @@
       "id": "m12",
       "title": "Vengadores: Doomsday",
       "genre": "Cine",
-      "duration": "—",
+      "duration": "165 MIN",
       "rating": "TP",
       "rtScore": null,
       "serial": "COR-0012",
@@ -857,7 +857,7 @@
           {
             "day": "2027-01-07",
             "time": "22:30",
-            "lang": "ESP",
+            "lang": "VOSE",
             "sala": "—"
           }
         ],
@@ -868,7 +868,7 @@
       "id": "m13",
       "title": "DUNE: Parte Tres",
       "genre": "Cine",
-      "duration": "—",
+      "duration": "151 MIN",
       "rating": "TP",
       "rtScore": null,
       "serial": "COR-0013",
@@ -982,7 +982,7 @@
           {
             "day": "2027-01-07",
             "time": "20:30",
-            "lang": "ESP",
+            "lang": "VOSE",
             "sala": "—"
           }
         ],
@@ -1046,7 +1046,7 @@
       "id": "m15",
       "title": "La bola negra",
       "genre": "Cine",
-      "duration": "—",
+      "duration": "159 MIN",
       "rating": "TP",
       "rtScore": null,
       "serial": "COR-0015",
