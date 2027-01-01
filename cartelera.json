@@ -1,700 +1,243 @@
 {
-  "updatedAt": "2027-01-01T21:30:29.188190+00:00",
+  "updatedAt": "2027-01-01T22:49:49.687427+00:00",
   "movies": [
     {
       "id": "m1",
-      "title": "Jumanji: Mundo abierto",
+      "title": "AS AUGAS (V.O)",
       "genre": "Cine",
       "duration": "—",
       "rating": "TP",
       "rtScore": null,
       "serial": "COR-0001",
       "synopsis": "Sinopsis pendiente de actualizar.",
-      "trailerUrl": "https://www.youtube.com/results?search_query=Jumanji%3A%20Mundo%20abierto%20trailer%20VOSE",
+      "trailerUrl": "https://www.youtube.com/results?search_query=AS%20AUGAS%20%28V.O%29%20trailer%20VOSE",
       "trailerEmbed": "",
       "sessions": {
-        "cantones": [
-          {
-            "day": "2027-01-01",
-            "time": "00:00",
-            "lang": "VOSE",
-            "sala": "SALA"
-          },
-          {
-            "day": "2027-01-01",
-            "time": "01:00",
-            "lang": "VOSE",
-            "sala": "SALA"
-          },
-          {
-            "day": "2027-01-01",
-            "time": "03:00",
-            "lang": "VOSE",
-            "sala": "SALA"
-          },
-          {
-            "day": "2027-01-01",
-            "time": "04:00",
-            "lang": "VOSE",
-            "sala": "SALA"
-          }
-        ],
+        "cantones": [],
         "marineda": []
       }
     },
     {
       "id": "m2",
-      "title": "Novedades Cantones",
+      "title": "Vuela con ellas",
       "genre": "Cine",
       "duration": "—",
       "rating": "TP",
       "rtScore": null,
       "serial": "COR-0002",
       "synopsis": "Sinopsis pendiente de actualizar.",
-      "trailerUrl": "https://www.youtube.com/results?search_query=Novedades%20Cantones%20trailer%20VOSE",
+      "trailerUrl": "https://www.youtube.com/results?search_query=Vuela%20con%20ellas%20trailer%20VOSE",
       "trailerEmbed": "",
       "sessions": {
-        "cantones": [
-          {
-            "day": "2027-01-01",
-            "time": "00:00",
-            "lang": "VOSE",
-            "sala": "SALA"
-          },
-          {
-            "day": "2027-01-01",
-            "time": "01:00",
-            "lang": "VOSE",
-            "sala": "SALA"
-          },
-          {
-            "day": "2027-01-01",
-            "time": "03:00",
-            "lang": "VOSE",
-            "sala": "SALA"
-          },
-          {
-            "day": "2027-01-01",
-            "time": "04:00",
-            "lang": "VOSE",
-            "sala": "SALA"
-          }
-        ],
+        "cantones": [],
         "marineda": []
       }
     },
     {
       "id": "m3",
-      "title": "AS AUGAS (V.O)",
+      "title": "Hoxe e o resto do mundo",
       "genre": "Cine",
       "duration": "—",
       "rating": "TP",
       "rtScore": null,
       "serial": "COR-0003",
       "synopsis": "Sinopsis pendiente de actualizar.",
-      "trailerUrl": "https://www.youtube.com/results?search_query=AS%20AUGAS%20%28V.O%29%20trailer%20VOSE",
+      "trailerUrl": "https://www.youtube.com/results?search_query=Hoxe%20e%20o%20resto%20do%20mundo%20trailer%20VOSE",
       "trailerEmbed": "",
       "sessions": {
-        "cantones": [
-          {
-            "day": "2027-01-01",
-            "time": "00:00",
-            "lang": "VOSE",
-            "sala": "SALA"
-          },
-          {
-            "day": "2027-01-01",
-            "time": "01:00",
-            "lang": "VOSE",
-            "sala": "SALA"
-          },
-          {
-            "day": "2027-01-01",
-            "time": "03:00",
-            "lang": "VOSE",
-            "sala": "SALA"
-          },
-          {
-            "day": "2027-01-01",
-            "time": "04:00",
-            "lang": "VOSE",
-            "sala": "SALA"
-          }
-        ],
+        "cantones": [],
         "marineda": []
       }
     },
     {
       "id": "m4",
-      "title": "Vuela con ellas",
+      "title": "Angry Birds 3: La película",
       "genre": "Cine",
       "duration": "—",
       "rating": "TP",
       "rtScore": null,
       "serial": "COR-0004",
       "synopsis": "Sinopsis pendiente de actualizar.",
-      "trailerUrl": "https://www.youtube.com/results?search_query=Vuela%20con%20ellas%20trailer%20VOSE",
+      "trailerUrl": "https://www.youtube.com/results?search_query=Angry%20Birds%203%3A%20La%20pel%C3%ADcula%20trailer%20VOSE",
       "trailerEmbed": "",
       "sessions": {
-        "cantones": [
-          {
-            "day": "2027-01-01",
-            "time": "00:00",
-            "lang": "VOSE",
-            "sala": "SALA"
-          },
-          {
-            "day": "2027-01-01",
-            "time": "01:00",
-            "lang": "VOSE",
-            "sala": "SALA"
-          },
-          {
-            "day": "2027-01-01",
-            "time": "03:00",
-            "lang": "VOSE",
-            "sala": "SALA"
-          },
-          {
-            "day": "2027-01-01",
-            "time": "04:00",
-            "lang": "VOSE",
-            "sala": "SALA"
-          }
-        ],
+        "cantones": [],
         "marineda": []
       }
     },
     {
       "id": "m5",
-      "title": "Angry Birds 3: La película",
+      "title": "COBARDE",
       "genre": "Cine",
       "duration": "—",
       "rating": "TP",
       "rtScore": null,
       "serial": "COR-0005",
       "synopsis": "Sinopsis pendiente de actualizar.",
-      "trailerUrl": "https://www.youtube.com/results?search_query=Angry%20Birds%203%3A%20La%20pel%C3%ADcula%20trailer%20VOSE",
+      "trailerUrl": "https://www.youtube.com/results?search_query=COBARDE%20trailer%20VOSE",
       "trailerEmbed": "",
       "sessions": {
-        "cantones": [
-          {
-            "day": "2027-01-01",
-            "time": "00:00",
-            "lang": "VOSE",
-            "sala": "SALA"
-          },
-          {
-            "day": "2027-01-01",
-            "time": "01:00",
-            "lang": "VOSE",
-            "sala": "SALA"
-          },
-          {
-            "day": "2027-01-01",
-            "time": "03:00",
-            "lang": "VOSE",
-            "sala": "SALA"
-          },
-          {
-            "day": "2027-01-01",
-            "time": "04:00",
-            "lang": "VOSE",
-            "sala": "SALA"
-          }
-        ],
+        "cantones": [],
         "marineda": []
       }
     },
     {
       "id": "m6",
-      "title": "COBARDE",
+      "title": "Ink. El escándalo es noticia",
       "genre": "Cine",
       "duration": "—",
       "rating": "TP",
       "rtScore": null,
       "serial": "COR-0006",
       "synopsis": "Sinopsis pendiente de actualizar.",
-      "trailerUrl": "https://www.youtube.com/results?search_query=COBARDE%20trailer%20VOSE",
+      "trailerUrl": "https://www.youtube.com/results?search_query=Ink.%20El%20esc%C3%A1ndalo%20es%20noticia%20trailer%20VOSE",
       "trailerEmbed": "",
       "sessions": {
-        "cantones": [
-          {
-            "day": "2027-01-01",
-            "time": "00:00",
-            "lang": "VOSE",
-            "sala": "SALA"
-          },
-          {
-            "day": "2027-01-01",
-            "time": "01:00",
-            "lang": "VOSE",
-            "sala": "SALA"
-          },
-          {
-            "day": "2027-01-01",
-            "time": "03:00",
-            "lang": "VOSE",
-            "sala": "SALA"
-          },
-          {
-            "day": "2027-01-01",
-            "time": "04:00",
-            "lang": "VOSE",
-            "sala": "SALA"
-          }
-        ],
+        "cantones": [],
         "marineda": []
       }
     },
     {
       "id": "m7",
-      "title": "Ink. El escándalo es noticia",
+      "title": "Perfectos conocidos",
       "genre": "Cine",
       "duration": "—",
       "rating": "TP",
       "rtScore": null,
       "serial": "COR-0007",
       "synopsis": "Sinopsis pendiente de actualizar.",
-      "trailerUrl": "https://www.youtube.com/results?search_query=Ink.%20El%20esc%C3%A1ndalo%20es%20noticia%20trailer%20VOSE",
+      "trailerUrl": "https://www.youtube.com/results?search_query=Perfectos%20conocidos%20trailer%20VOSE",
       "trailerEmbed": "",
       "sessions": {
-        "cantones": [
-          {
-            "day": "2027-01-01",
-            "time": "00:00",
-            "lang": "VOSE",
-            "sala": "SALA"
-          },
-          {
-            "day": "2027-01-01",
-            "time": "01:00",
-            "lang": "VOSE",
-            "sala": "SALA"
-          },
-          {
-            "day": "2027-01-01",
-            "time": "03:00",
-            "lang": "VOSE",
-            "sala": "SALA"
-          },
-          {
-            "day": "2027-01-01",
-            "time": "04:00",
-            "lang": "VOSE",
-            "sala": "SALA"
-          }
-        ],
+        "cantones": [],
         "marineda": []
       }
     },
     {
       "id": "m8",
-      "title": "Perfectos conocidos",
+      "title": "VAYA TROPA",
       "genre": "Cine",
       "duration": "—",
       "rating": "TP",
       "rtScore": null,
       "serial": "COR-0008",
       "synopsis": "Sinopsis pendiente de actualizar.",
-      "trailerUrl": "https://www.youtube.com/results?search_query=Perfectos%20conocidos%20trailer%20VOSE",
+      "trailerUrl": "https://www.youtube.com/results?search_query=VAYA%20TROPA%20trailer%20VOSE",
       "trailerEmbed": "",
       "sessions": {
-        "cantones": [
-          {
-            "day": "2027-01-01",
-            "time": "00:00",
-            "lang": "VOSE",
-            "sala": "SALA"
-          },
-          {
-            "day": "2027-01-01",
-            "time": "01:00",
-            "lang": "VOSE",
-            "sala": "SALA"
-          },
-          {
-            "day": "2027-01-01",
-            "time": "03:00",
-            "lang": "VOSE",
-            "sala": "SALA"
-          },
-          {
-            "day": "2027-01-01",
-            "time": "04:00",
-            "lang": "VOSE",
-            "sala": "SALA"
-          }
-        ],
+        "cantones": [],
         "marineda": []
       }
     },
     {
       "id": "m9",
-      "title": "VAYA TROPA",
+      "title": "´DEPOR VOA´",
       "genre": "Cine",
       "duration": "—",
       "rating": "TP",
       "rtScore": null,
       "serial": "COR-0009",
       "synopsis": "Sinopsis pendiente de actualizar.",
-      "trailerUrl": "https://www.youtube.com/results?search_query=VAYA%20TROPA%20trailer%20VOSE",
+      "trailerUrl": "https://www.youtube.com/results?search_query=%C2%B4DEPOR%20VOA%C2%B4%20trailer%20VOSE",
       "trailerEmbed": "",
       "sessions": {
-        "cantones": [
-          {
-            "day": "2027-01-01",
-            "time": "00:00",
-            "lang": "VOSE",
-            "sala": "SALA"
-          },
-          {
-            "day": "2027-01-01",
-            "time": "01:00",
-            "lang": "VOSE",
-            "sala": "SALA"
-          },
-          {
-            "day": "2027-01-01",
-            "time": "03:00",
-            "lang": "VOSE",
-            "sala": "SALA"
-          },
-          {
-            "day": "2027-01-01",
-            "time": "04:00",
-            "lang": "VOSE",
-            "sala": "SALA"
-          }
-        ],
+        "cantones": [],
         "marineda": []
       }
     },
     {
       "id": "m10",
-      "title": "Hoxe e o resto do mundo",
+      "title": "Jumanji: Mundo abierto",
       "genre": "Cine",
       "duration": "—",
       "rating": "TP",
       "rtScore": null,
       "serial": "COR-0010",
       "synopsis": "Sinopsis pendiente de actualizar.",
-      "trailerUrl": "https://www.youtube.com/results?search_query=Hoxe%20e%20o%20resto%20do%20mundo%20trailer%20VOSE",
+      "trailerUrl": "https://www.youtube.com/results?search_query=Jumanji%3A%20Mundo%20abierto%20trailer%20VOSE",
       "trailerEmbed": "",
       "sessions": {
-        "cantones": [
-          {
-            "day": "2027-01-01",
-            "time": "00:00",
-            "lang": "VOSE",
-            "sala": "SALA"
-          },
-          {
-            "day": "2027-01-01",
-            "time": "01:00",
-            "lang": "VOSE",
-            "sala": "SALA"
-          },
-          {
-            "day": "2027-01-01",
-            "time": "03:00",
-            "lang": "VOSE",
-            "sala": "SALA"
-          },
-          {
-            "day": "2027-01-01",
-            "time": "04:00",
-            "lang": "VOSE",
-            "sala": "SALA"
-          }
-        ],
+        "cantones": [],
         "marineda": []
       }
     },
     {
       "id": "m11",
-      "title": "´DEPOR VOA´",
+      "title": "Puedes verlo todo",
       "genre": "Cine",
       "duration": "—",
       "rating": "TP",
       "rtScore": null,
       "serial": "COR-0011",
       "synopsis": "Sinopsis pendiente de actualizar.",
-      "trailerUrl": "https://www.youtube.com/results?search_query=%C2%B4DEPOR%20VOA%C2%B4%20trailer%20VOSE",
+      "trailerUrl": "https://www.youtube.com/results?search_query=Puedes%20verlo%20todo%20trailer%20VOSE",
       "trailerEmbed": "",
       "sessions": {
-        "cantones": [
-          {
-            "day": "2027-01-01",
-            "time": "00:00",
-            "lang": "VOSE",
-            "sala": "SALA"
-          },
-          {
-            "day": "2027-01-01",
-            "time": "01:00",
-            "lang": "VOSE",
-            "sala": "SALA"
-          },
-          {
-            "day": "2027-01-01",
-            "time": "03:00",
-            "lang": "VOSE",
-            "sala": "SALA"
-          },
-          {
-            "day": "2027-01-01",
-            "time": "04:00",
-            "lang": "VOSE",
-            "sala": "SALA"
-          }
-        ],
+        "cantones": [],
         "marineda": []
       }
     },
     {
       "id": "m12",
-      "title": "Puedes verlo todo",
+      "title": "Vengadores: Doomsday",
       "genre": "Cine",
       "duration": "—",
       "rating": "TP",
       "rtScore": null,
       "serial": "COR-0012",
       "synopsis": "Sinopsis pendiente de actualizar.",
-      "trailerUrl": "https://www.youtube.com/results?search_query=Puedes%20verlo%20todo%20trailer%20VOSE",
+      "trailerUrl": "https://www.youtube.com/results?search_query=Vengadores%3A%20Doomsday%20trailer%20VOSE",
       "trailerEmbed": "",
       "sessions": {
-        "cantones": [
-          {
-            "day": "2027-01-01",
-            "time": "00:00",
-            "lang": "VOSE",
-            "sala": "SALA"
-          },
-          {
-            "day": "2027-01-01",
-            "time": "01:00",
-            "lang": "VOSE",
-            "sala": "SALA"
-          },
-          {
-            "day": "2027-01-01",
-            "time": "03:00",
-            "lang": "VOSE",
-            "sala": "SALA"
-          },
-          {
-            "day": "2027-01-01",
-            "time": "04:00",
-            "lang": "VOSE",
-            "sala": "SALA"
-          }
-        ],
+        "cantones": [],
         "marineda": []
       }
     },
     {
       "id": "m13",
-      "title": "Vengadores: Doomsday",
+      "title": "DUNE: Parte Tres",
       "genre": "Cine",
       "duration": "—",
       "rating": "TP",
       "rtScore": null,
       "serial": "COR-0013",
       "synopsis": "Sinopsis pendiente de actualizar.",
-      "trailerUrl": "https://www.youtube.com/results?search_query=Vengadores%3A%20Doomsday%20trailer%20VOSE",
+      "trailerUrl": "https://www.youtube.com/results?search_query=DUNE%3A%20Parte%20Tres%20trailer%20VOSE",
       "trailerEmbed": "",
       "sessions": {
-        "cantones": [
-          {
-            "day": "2027-01-01",
-            "time": "00:00",
-            "lang": "VOSE",
-            "sala": "SALA"
-          },
-          {
-            "day": "2027-01-01",
-            "time": "01:00",
-            "lang": "VOSE",
-            "sala": "SALA"
-          },
-          {
-            "day": "2027-01-01",
-            "time": "03:00",
-            "lang": "VOSE",
-            "sala": "SALA"
-          },
-          {
-            "day": "2027-01-01",
-            "time": "04:00",
-            "lang": "VOSE",
-            "sala": "SALA"
-          }
-        ],
+        "cantones": [],
         "marineda": []
       }
     },
     {
       "id": "m14",
-      "title": "DUNE: Parte Tres",
+      "title": "Hechizo: Bienvenidos a Hexe",
       "genre": "Cine",
       "duration": "—",
       "rating": "TP",
       "rtScore": null,
       "serial": "COR-0014",
       "synopsis": "Sinopsis pendiente de actualizar.",
-      "trailerUrl": "https://www.youtube.com/results?search_query=DUNE%3A%20Parte%20Tres%20trailer%20VOSE",
+      "trailerUrl": "https://www.youtube.com/results?search_query=Hechizo%3A%20Bienvenidos%20a%20Hexe%20trailer%20VOSE",
       "trailerEmbed": "",
       "sessions": {
-        "cantones": [
-          {
-            "day": "2027-01-01",
-            "time": "00:00",
-            "lang": "VOSE",
-            "sala": "SALA"
-          },
-          {
-            "day": "2027-01-01",
-            "time": "01:00",
-            "lang": "VOSE",
-            "sala": "SALA"
-          },
-          {
-            "day": "2027-01-01",
-            "time": "03:00",
-            "lang": "VOSE",
-            "sala": "SALA"
-          },
-          {
-            "day": "2027-01-01",
-            "time": "04:00",
-            "lang": "VOSE",
-            "sala": "SALA"
-          }
-        ],
+        "cantones": [],
         "marineda": []
       }
     },
     {
       "id": "m15",
-      "title": "Hechizo: Bienvenidos a Hexe",
+      "title": "La bola negra",
       "genre": "Cine",
       "duration": "—",
       "rating": "TP",
       "rtScore": null,
       "serial": "COR-0015",
       "synopsis": "Sinopsis pendiente de actualizar.",
-      "trailerUrl": "https://www.youtube.com/results?search_query=Hechizo%3A%20Bienvenidos%20a%20Hexe%20trailer%20VOSE",
-      "trailerEmbed": "",
-      "sessions": {
-        "cantones": [
-          {
-            "day": "2027-01-01",
-            "time": "00:00",
-            "lang": "VOSE",
-            "sala": "SALA"
-          },
-          {
-            "day": "2027-01-01",
-            "time": "01:00",
-            "lang": "VOSE",
-            "sala": "SALA"
-          },
-          {
-            "day": "2027-01-01",
-            "time": "03:00",
-            "lang": "VOSE",
-            "sala": "SALA"
-          },
-          {
-            "day": "2027-01-01",
-            "time": "04:00",
-            "lang": "VOSE",
-            "sala": "SALA"
-          }
-        ],
-        "marineda": []
-      }
-    },
-    {
-      "id": "m16",
-      "title": "La bola negra",
-      "genre": "Cine",
-      "duration": "—",
-      "rating": "TP",
-      "rtScore": null,
-      "serial": "COR-0016",
-      "synopsis": "Sinopsis pendiente de actualizar.",
       "trailerUrl": "https://www.youtube.com/results?search_query=La%20bola%20negra%20trailer%20VOSE",
       "trailerEmbed": "",
       "sessions": {
-        "cantones": [
-          {
-            "day": "2027-01-01",
-            "time": "00:00",
-            "lang": "VOSE",
-            "sala": "SALA"
-          },
-          {
-            "day": "2027-01-01",
-            "time": "01:00",
-            "lang": "VOSE",
-            "sala": "SALA"
-          },
-          {
-            "day": "2027-01-01",
-            "time": "03:00",
-            "lang": "VOSE",
-            "sala": "SALA"
-          },
-          {
-            "day": "2027-01-01",
-            "time": "04:00",
-            "lang": "VOSE",
-            "sala": "SALA"
-          }
-        ],
-        "marineda": []
-      }
-    },
-    {
-      "id": "m17",
-      "title": "Configurar cookies",
-      "genre": "Cine",
-      "duration": "—",
-      "rating": "TP",
-      "rtScore": null,
-      "serial": "COR-0017",
-      "synopsis": "Sinopsis pendiente de actualizar.",
-      "trailerUrl": "https://www.youtube.com/results?search_query=Configurar%20cookies%20trailer%20VOSE",
-      "trailerEmbed": "",
-      "sessions": {
-        "cantones": [
-          {
-            "day": "2027-01-01",
-            "time": "00:00",
-            "lang": "VOSE",
-            "sala": "SALA"
-          },
-          {
-            "day": "2027-01-01",
-            "time": "01:00",
-            "lang": "VOSE",
-            "sala": "SALA"
-          },
-          {
-            "day": "2027-01-01",
-            "time": "03:00",
-            "lang": "VOSE",
-            "sala": "SALA"
-          },
-          {
-            "day": "2027-01-01",
-            "time": "04:00",
-            "lang": "VOSE",
-            "sala": "SALA"
-          }
-        ],
+        "cantones": [],
         "marineda": []
       }
     }
@@ -702,7 +245,7 @@
   "upcoming": [
     {
       "id": "u1",
-      "title": "Angry Birds 3: La película",
+      "title": "AS AUGAS (V.O)",
       "release": "PRÓXIMAMENTE",
       "cinemas": "Cantones",
       "genre": "Estreno",
@@ -711,12 +254,12 @@
       "rtScore": null,
       "serial": "EST-0001",
       "synopsis": "Sinopsis disponible próximamente.",
-      "trailerUrl": "https://www.youtube.com/results?search_query=Angry%20Birds%203%3A%20La%20pel%C3%ADcula%20trailer%20VOSE",
+      "trailerUrl": "https://www.youtube.com/results?search_query=AS%20AUGAS%20%28V.O%29%20trailer%20VOSE",
       "trailerEmbed": ""
     },
     {
       "id": "u2",
-      "title": "Novedades Cantones",
+      "title": "Vuela con ellas",
       "release": "PRÓXIMAMENTE",
       "cinemas": "Cantones",
       "genre": "Estreno",
@@ -725,12 +268,12 @@
       "rtScore": null,
       "serial": "EST-0002",
       "synopsis": "Sinopsis disponible próximamente.",
-      "trailerUrl": "https://www.youtube.com/results?search_query=Novedades%20Cantones%20trailer%20VOSE",
+      "trailerUrl": "https://www.youtube.com/results?search_query=Vuela%20con%20ellas%20trailer%20VOSE",
       "trailerEmbed": ""
     },
     {
       "id": "u3",
-      "title": "AS AUGAS (V.O)",
+      "title": "Hoxe e o resto do mundo",
       "release": "PRÓXIMAMENTE",
       "cinemas": "Cantones",
       "genre": "Estreno",
@@ -739,12 +282,12 @@
       "rtScore": null,
       "serial": "EST-0003",
       "synopsis": "Sinopsis disponible próximamente.",
-      "trailerUrl": "https://www.youtube.com/results?search_query=AS%20AUGAS%20%28V.O%29%20trailer%20VOSE",
+      "trailerUrl": "https://www.youtube.com/results?search_query=Hoxe%20e%20o%20resto%20do%20mundo%20trailer%20VOSE",
       "trailerEmbed": ""
     },
     {
       "id": "u4",
-      "title": "Vuela con ellas",
+      "title": "¡Behemoth!",
       "release": "PRÓXIMAMENTE",
       "cinemas": "Cantones",
       "genre": "Estreno",
@@ -753,12 +296,12 @@
       "rtScore": null,
       "serial": "EST-0004",
       "synopsis": "Sinopsis disponible próximamente.",
-      "trailerUrl": "https://www.youtube.com/results?search_query=Vuela%20con%20ellas%20trailer%20VOSE",
+      "trailerUrl": "https://www.youtube.com/results?search_query=%C2%A1Behemoth%21%20trailer%20VOSE",
       "trailerEmbed": ""
     },
     {
       "id": "u5",
-      "title": "¡Behemoth!",
+      "title": "Licántropo",
       "release": "PRÓXIMAMENTE",
       "cinemas": "Cantones",
       "genre": "Estreno",
@@ -767,12 +310,12 @@
       "rtScore": null,
       "serial": "EST-0005",
       "synopsis": "Sinopsis disponible próximamente.",
-      "trailerUrl": "https://www.youtube.com/results?search_query=%C2%A1Behemoth%21%20trailer%20VOSE",
+      "trailerUrl": "https://www.youtube.com/results?search_query=Lic%C3%A1ntropo%20trailer%20VOSE",
       "trailerEmbed": ""
     },
     {
       "id": "u6",
-      "title": "Hoxe e o resto do mundo",
+      "title": "EL OCASO DE LOS DIOSES",
       "release": "PRÓXIMAMENTE",
       "cinemas": "Cantones",
       "genre": "Estreno",
@@ -781,12 +324,12 @@
       "rtScore": null,
       "serial": "EST-0006",
       "synopsis": "Sinopsis disponible próximamente.",
-      "trailerUrl": "https://www.youtube.com/results?search_query=Hoxe%20e%20o%20resto%20do%20mundo%20trailer%20VOSE",
+      "trailerUrl": "https://www.youtube.com/results?search_query=EL%20OCASO%20DE%20LOS%20DIOSES%20trailer%20VOSE",
       "trailerEmbed": ""
     },
     {
       "id": "u7",
-      "title": "Licántropo",
+      "title": "COSÌ FAN TUTTE",
       "release": "PRÓXIMAMENTE",
       "cinemas": "Cantones",
       "genre": "Estreno",
@@ -795,12 +338,12 @@
       "rtScore": null,
       "serial": "EST-0007",
       "synopsis": "Sinopsis disponible próximamente.",
-      "trailerUrl": "https://www.youtube.com/results?search_query=Lic%C3%A1ntropo%20trailer%20VOSE",
+      "trailerUrl": "https://www.youtube.com/results?search_query=COS%C3%8C%20FAN%20TUTTE%20trailer%20VOSE",
       "trailerEmbed": ""
     },
     {
       "id": "u8",
-      "title": "EL OCASO DE LOS DIOSES",
+      "title": "ALICIA EN EL PAÍS DE LAS MARAVILLAS",
       "release": "PRÓXIMAMENTE",
       "cinemas": "Cantones",
       "genre": "Estreno",
@@ -809,12 +352,12 @@
       "rtScore": null,
       "serial": "EST-0008",
       "synopsis": "Sinopsis disponible próximamente.",
-      "trailerUrl": "https://www.youtube.com/results?search_query=EL%20OCASO%20DE%20LOS%20DIOSES%20trailer%20VOSE",
+      "trailerUrl": "https://www.youtube.com/results?search_query=ALICIA%20EN%20EL%20PA%C3%8DS%20DE%20LAS%20MARAVILLAS%20trailer%20VOSE",
       "trailerEmbed": ""
     },
     {
       "id": "u9",
-      "title": "COSÌ FAN TUTTE",
+      "title": "EL LAGO DE LOS CISNES",
       "release": "PRÓXIMAMENTE",
       "cinemas": "Cantones",
       "genre": "Estreno",
@@ -823,12 +366,12 @@
       "rtScore": null,
       "serial": "EST-0009",
       "synopsis": "Sinopsis disponible próximamente.",
-      "trailerUrl": "https://www.youtube.com/results?search_query=COS%C3%8C%20FAN%20TUTTE%20trailer%20VOSE",
+      "trailerUrl": "https://www.youtube.com/results?search_query=EL%20LAGO%20DE%20LOS%20CISNES%20trailer%20VOSE",
       "trailerEmbed": ""
     },
     {
       "id": "u10",
-      "title": "ALICIA EN EL PAÍS DE LAS MARAVILLAS",
+      "title": "TOSCA",
       "release": "PRÓXIMAMENTE",
       "cinemas": "Cantones",
       "genre": "Estreno",
@@ -837,12 +380,12 @@
       "rtScore": null,
       "serial": "EST-0010",
       "synopsis": "Sinopsis disponible próximamente.",
-      "trailerUrl": "https://www.youtube.com/results?search_query=ALICIA%20EN%20EL%20PA%C3%8DS%20DE%20LAS%20MARAVILLAS%20trailer%20VOSE",
+      "trailerUrl": "https://www.youtube.com/results?search_query=TOSCA%20trailer%20VOSE",
       "trailerEmbed": ""
     },
     {
       "id": "u11",
-      "title": "EL LAGO DE LOS CISNES",
+      "title": "ROMEO Y JULIETA",
       "release": "PRÓXIMAMENTE",
       "cinemas": "Cantones",
       "genre": "Estreno",
@@ -851,49 +394,7 @@
       "rtScore": null,
       "serial": "EST-0011",
       "synopsis": "Sinopsis disponible próximamente.",
-      "trailerUrl": "https://www.youtube.com/results?search_query=EL%20LAGO%20DE%20LOS%20CISNES%20trailer%20VOSE",
-      "trailerEmbed": ""
-    },
-    {
-      "id": "u12",
-      "title": "TOSCA",
-      "release": "PRÓXIMAMENTE",
-      "cinemas": "Cantones",
-      "genre": "Estreno",
-      "duration": "—",
-      "rating": "TP",
-      "rtScore": null,
-      "serial": "EST-0012",
-      "synopsis": "Sinopsis disponible próximamente.",
-      "trailerUrl": "https://www.youtube.com/results?search_query=TOSCA%20trailer%20VOSE",
-      "trailerEmbed": ""
-    },
-    {
-      "id": "u13",
-      "title": "ROMEO Y JULIETA",
-      "release": "PRÓXIMAMENTE",
-      "cinemas": "Cantones",
-      "genre": "Estreno",
-      "duration": "—",
-      "rating": "TP",
-      "rtScore": null,
-      "serial": "EST-0013",
-      "synopsis": "Sinopsis disponible próximamente.",
       "trailerUrl": "https://www.youtube.com/results?search_query=ROMEO%20Y%20JULIETA%20trailer%20VOSE",
-      "trailerEmbed": ""
-    },
-    {
-      "id": "u14",
-      "title": "Configurar cookies",
-      "release": "PRÓXIMAMENTE",
-      "cinemas": "Cantones",
-      "genre": "Estreno",
-      "duration": "—",
-      "rating": "TP",
-      "rtScore": null,
-      "serial": "EST-0014",
-      "synopsis": "Sinopsis disponible próximamente.",
-      "trailerUrl": "https://www.youtube.com/results?search_query=Configurar%20cookies%20trailer%20VOSE",
       "trailerEmbed": ""
     }
   ]
